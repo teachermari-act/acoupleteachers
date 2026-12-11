@@ -1,4 +1,31 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta Comercial 2027 — a couple teachers</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand + Nunito + Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Quicksand:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F4EC',
+            creamDark: '#EFECE2',
+            tealBrand: '#0D9488',
+            tealDark: '#0F766E',
+            tealSoft: '#CCFBF1',
+            pinkBrand: '#F472B6',
+            pinkDark: '#DB2777',
+            pinkSoft: '#FCE7F3',
             royalBrand: '#2B84EA',
             royalSoft: '#DBEAFE',
             yellowBrand: '#FEF08A',
@@ -6,12 +33,145 @@
             ink: '#1E293B',
             muted: '#475569',
           },
-<!-- ... existing code ... -->
+          fontFamily: {
+            display: ['Quicksand', 'Nunito', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Fundo de caderno creme artesanal com pautas sutis */
+    body {
+      background-color: #F7F4EC;
+      background-image:
+        linear-gradient(90deg, transparent 28px, rgba(244, 114, 182, 0.16) 28px, rgba(244, 114, 182, 0.16) 30px, transparent 30px),
+        repeating-linear-gradient(180deg, transparent 0px, transparent 31px, rgba(43, 132, 234, 0.055) 32px);
+      background-attachment: local;
+      color: #1E293B;
+      font-family: 'Nunito', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        background-image:
+          linear-gradient(90deg, transparent 10px, rgba(244, 114, 182, 0.14) 10px, rgba(244, 114, 182, 0.14) 11px, transparent 11px),
+          repeating-linear-gradient(180deg, transparent 0px, transparent 31px, rgba(43, 132, 234, 0.05) 32px);
+      }
+    }
+
+    /* Card estilo Zine Pop-Editorial com borda firme e sombra de papel */
+    .zine-card {
+      background-color: #FFFFFF;
+      border: 2px solid #222222;
+      border-radius: 22px;
+      box-shadow: 0 5px 0 rgba(34, 34, 34, 0.12), 0 12px 24px rgba(30, 41, 59, 0.05);
+      position: relative;
+    }
+
+    .zine-card-lift {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .zine-card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 0 rgba(34, 34, 34, 0.14), 0 16px 28px rgba(30, 41, 59, 0.08);
+    }
+
+    /* Fita Washi Tape */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.8deg);
+      width: 96px;
+      height: 20px;
+      border-radius: 3px;
+      opacity: 0.92;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+      z-index: 10;
+      pointer-events: none;
+    }
     .tape-teal { background-color: #0D9488; }
     .tape-pink { background-color: #F472B6; transform: translateX(-50%) rotate(1.8deg); }
     .tape-yellow { background-color: #FEF08A; border: 1px solid rgba(34,34,34,0.25); }
     .tape-royal { background-color: #2B84EA; transform: translateX(-50%) rotate(1.4deg); }
-<!-- ... existing code ... -->
+
+    /* Botão Pop com borda preta */
+    .btn-pop {
+      border: 2px solid #222222;
+      box-shadow: 0 4px 0 #222222;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-pop:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #222222;
+    }
+    .btn-pop:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #222222;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14 selection:bg-yellowBrand selection:text-ink">
+
+  <!-- TOAST DE FEEDBACK -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- NAVBAR FLUTUANTE COMPACTA                                            -->
+  <!-- ===================================================================== -->
+  <nav class="sticky top-0 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-b-2 border-[#222222]/15">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <a href="#topo" class="flex items-center gap-2 font-mono text-xs sm:text-sm font-bold text-tealBrand">
+        <span>a couple teachers ✦</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-5 text-xs font-extrabold text-muted">
+        <a href="#por-que" class="hover:text-tealBrand transition">Por que estudar</a>
+        <a href="#modalidades" class="hover:text-tealBrand transition">Modalidades</a>
+        <a href="#depoimentos" class="hover:text-tealBrand transition">Alunos</a>
+        <a href="#simulador" class="hover:text-tealBrand transition">Planos 2027</a>
+        <a href="#faq" class="hover:text-tealBrand transition">FAQ</a>
+      </div>
+
+      <a href="https://wa.me/5551999329595?text=Oi%20Mari!%20Vi%20a%20proposta%202027%20da%20a%20couple%20teachers%20e%20gostaria%20de%20conversar!"
+         target="_blank" rel="noopener noreferrer"
+         class="px-3.5 py-1.5 rounded-xl bg-tealBrand hover:bg-tealDark text-white font-display font-bold text-xs btn-pop flex items-center gap-1.5">
+        <i class="fa-brands fa-whatsapp text-sm"></i>
+        <span>Falar no WhatsApp</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- HERO / CAPA COM LOGOTIPO OFICIAL LIMPO                                -->
+  <!-- ===================================================================== -->
+  <header id="topo" class="max-w-5xl mx-auto px-4 pt-8 pb-6">
+    <div class="zine-card p-6 sm:p-8 bg-white">
+      <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+        <!-- Logotipo Adesivo Oficial Limpo -->
+        <div class="shrink-0">
+          <img src="https://i.imgur.com/bGKYMoH.png"
+               onerror="this.src='https://placehold.co/150x170/f7f4ec/0d9488?text=a+couple+teachers'"
+               alt="a couple teachers logo oficial"
+               class="w-28 sm:w-36 h-auto object-contain mx-auto" />
+        </div>
+
+        <!-- Texto Principal -->
+        <div class="flex-1 text-center md:text-left space-y-3">
+          <div class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <span class="font-mono text-xs font-bold bg-tealSoft text-tealDark border border-[#222222] px-3 py-0.5 rounded-full">
+              PROPOSTA COMERCIAL 2027
+            </span>
+            <span class="font-mono text-xs font-bold bg-pinkSoft text-pinkDark border border-[#222222] px-3 py-0.5 rounded-full">
+              100% Online e Ao Vivo
+            </span>
+          </div>
+
           <h1 class="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-ink leading-tight tracking-tight">
             Aprenda inglês de forma leve, acolhedora e <span class="bg-yellowBrand px-2.5 py-0.5 rounded-xl border border-amber-300/70">feita pra você!</span>
           </h1>
@@ -38,12 +198,59 @@
       </div>
     </div>
   </header>
-<!-- ... existing code ... -->
+
+  <main class="max-w-5xl mx-auto px-4 space-y-10">
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 01: POR QUE ESTUDAR COM A GENTE?                              -->
+    <!-- =================================================================== -->
+    <section id="por-que" class="scroll-mt-20">
+      <div class="zine-card p-6 sm:p-8 pt-8">
+        <div class="washi-tape tape-teal"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+            01. Por que estudar com a gente?
+          </h2>
+          <span class="font-mono text-xs font-bold bg-tealSoft text-tealDark border-2 border-[#222222] px-3 py-1 rounded-full">
+            Metodologia
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base text-muted font-semibold leading-relaxed mb-5">
+          Nossas aulas são dinâmicas e focadas no que realmente importa: <strong>a comunicação da vida real!</strong> Desde a primeira aula você já começa a falar e entender frases úteis — sem medo de errar e sem ficar preso apenas a regras gramaticais.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-[#F0FDFA] zine-card-lift">
+            <div class="text-2xl mb-2">💻</div>
+            <h3 class="font-display text-lg font-bold text-ink mb-1">100% Online e Ao Vivo</h3>
+            <p class="text-sm text-muted font-semibold leading-relaxed">
+              Encontros ao vivo pelo <strong>Google Meet</strong> com os professores Mari e Luís, adaptados ao seu ritmo e objetivos.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-yellowSoft zine-card-lift">
+            <div class="text-2xl mb-2">🗣️</div>
+            <h3 class="font-display text-lg font-bold text-ink mb-1">Protagonista desde a 1ª Aula</h3>
+            <p class="text-sm text-muted font-semibold leading-relaxed">
+              Abordagem comunicativa (<em>ESA: Engage, Study, Activate</em>) com músicas, vídeos e temas atuais do seu interesse.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-[#FDF2F8] zine-card-lift">
+            <div class="text-2xl mb-2">📱</div>
+            <h3 class="font-display text-lg font-bold text-ink mb-1">Portal do Aluno Exclusivo</h3>
+            <p class="text-sm text-muted font-semibold leading-relaxed">
+              Todas as aulas, anotações e links organizados em um só lugar — <strong>zero custo com compra de livro didático</strong>.
+            </p>
+          </div>
+
           <div class="p-5 rounded-2xl border-2 border-[#222222] bg-[#EFF6FF] zine-card-lift">
             <div class="text-2xl mb-2">💛</div>
             <h3 class="font-display text-lg font-bold text-ink mb-1">Autonomia, Respeito e Apoio</h3>
             <p class="text-sm text-muted font-semibold leading-relaxed">
-              Respeitamos o seu tempo e os seus limites para que aprender inglês seja uma experiência leve e prazerosa.
+              Respeitamos o seu tempo e os seus limites para que aprender inglês seja uma experiência leve, acolhedora e prazerosa.
             </p>
           </div>
         </div>
@@ -68,7 +275,60 @@
         </div>
       </div>
     </section>
-<!-- ... existing code ... -->
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 02: MODALIDADES E DIFERENCIAIS                                -->
+    <!-- =================================================================== -->
+    <section id="modalidades" class="scroll-mt-20">
+      <div class="zine-card p-6 sm:p-8 pt-8">
+        <div class="washi-tape tape-pink"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+            02. Modalidades e Diferenciais
+          </h2>
+          <span class="font-mono text-xs font-bold bg-pinkSoft text-pinkDark border-2 border-[#222222] px-3 py-1 rounded-full">
+            Cursos &amp; Ferramentas
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base text-muted font-semibold leading-relaxed mb-5">
+          Antes de começarmos, fazemos uma conversa inicial gratuita para entender seus propósitos e escolher juntos o melhor caminho:
+        </p>
+
+        <!-- 6 Modalidades -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-6">
+          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
+            <h3 class="font-display text-base font-bold text-ink mb-1">🌍 Inglês Geral</h3>
+            <p class="text-xs sm:text-sm text-muted font-semibold">Fala, escuta, leitura e escrita em equilíbrio para o dia a dia.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
+            <h3 class="font-display text-base font-bold text-ink mb-1">✈️ Inglês para Viagens</h3>
+            <p class="text-xs sm:text-sm text-muted font-semibold">Aeroporto, hotel, restaurantes, compras e situações reais.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
+            <h3 class="font-display text-base font-bold text-ink mb-1">💼 Inglês para Negócios</h3>
+            <p class="text-xs sm:text-sm text-muted font-semibold">Reuniões, entrevistas, apresentações e rotina corporativa.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
+            <h3 class="font-display text-base font-bold text-ink mb-1">💬 Conversação</h3>
+            <p class="text-xs sm:text-sm text-muted font-semibold">Prática guiada para destravar a fala e ganhar fluência.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
+            <h3 class="font-display text-base font-bold text-ink mb-1">🎒 Reforço Escolar</h3>
+            <p class="text-xs sm:text-sm text-muted font-semibold">Apoio personalizado para provas e conteúdos da escola.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
+            <h3 class="font-display text-base font-bold text-ink mb-1">🧸 Kids (+7 anos)</h3>
+            <p class="text-xs sm:text-sm text-muted font-semibold">Aulas lúdicas, visuais e interativas no ritmo da criança.</p>
+          </div>
+        </div>
+
         <!-- O que está incluso (Clicável para ver exemplo real!) -->
         <div class="flex items-center justify-between mb-2.5">
           <span class="font-mono text-xs font-bold text-amber-800 uppercase">✦ Clique nos cartões abaixo para ver exemplos reais:</span>
@@ -112,7 +372,329 @@
         </div>
       </div>
     </section>
-<!-- ... existing code ... -->
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 03: DEPOIMENTOS REAIS (INCLUINDO ANA TERRA!)                  -->
+    <!-- =================================================================== -->
+    <section id="depoimentos" class="scroll-mt-20">
+      <div class="zine-card p-6 sm:p-8 pt-8">
+        <div class="washi-tape tape-yellow"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+            03. O que dizem nossos alunos
+          </h2>
+          <span class="font-mono text-xs font-bold bg-yellowSoft text-amber-900 border-2 border-[#222222] px-3 py-1 rounded-full">
+            Histórias Reais 💛
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Ana Terra (Novo!) -->
+          <article class="p-5 rounded-2xl bg-yellowSoft/70 border-2 border-[#222222] border-l-[6px] border-l-amber-400 flex flex-col justify-between gap-3">
+            <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
+              “Antes de começar, eu me sentia uma completa ignorante em inglês. Hoje, já não me sinto assim. O que eu mais gosto nas aulas é a magia e a conexão entre aluna e professora. A gente ri, brinca com o aprendizado e a aula fica linda e leve. Eu adoro estudar e descobrir o que está por trás de cada música que traduzimos. Saí da pura ignorância para uma pessoa que já tem uma certa noção — e ainda quero mais, mais e mais! 💛”
+            </p>
+            <div class="font-mono text-xs font-bold text-amber-900">— Ana Terra</div>
+          </article>
+
+          <!-- Nadielen -->
+          <article class="p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-pinkBrand flex flex-col justify-between gap-3">
+            <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
+              “A aula é engraçada, sem cobranças e feita de um jeitinho especial para cada aluno. Não se vê o tempo passar ao mesmo tempo em que se aprende muito a cada minuto. Todo avanço que eu tive, mesmo me sentindo insegura em relação ao inglês, foi muito comemorado e motivado para ir ainda mais longe. O mundo seria melhor com mais Maris ou Luises por aí!”
+            </p>
+            <div class="font-mono text-xs font-bold text-pinkDark">— Nadielen</div>
+          </article>
+
+          <!-- Gustavo -->
+          <article class="p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-royalBrand flex flex-col justify-between gap-3">
+            <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
+              “Eu possuía uma certa facilidade para ouvir, porém uma trava gigantesca para falar em inglês, sentia muita vergonha de cometer erros e não me sentia confortável em ter aula com diversas outras pessoas. Ter aulas particulares foi a melhor opção: pude focar no meu próprio ritmo e ir pegando confiança sem sentir qualquer julgamento. Hoje me sinto muito mais seguro para oportunidades no exterior.”
+            </p>
+            <div class="font-mono text-xs font-bold text-royalBrand">— Gustavo</div>
+          </article>
+
+          <!-- Giulia -->
+          <article class="p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-tealBrand flex flex-col justify-between gap-3">
+            <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
+              “Quando conheci a Mari e o método que ela e o Luís usam no A Couple Teachers, foi a solução perfeita: temática das aulas totalmente personalizada com os meus interesses, horários que se ajustaram na minha agenda e material feito 100% pra mim. Já notei resultados muito bons em tempo recorde, e a Mari sempre se faz presente no meu dia a dia, inclusive profissionalmente.”
+            </p>
+            <div class="font-mono text-xs font-bold text-tealDark">— Giulia</div>
+          </article>
+
+          <!-- Michel -->
+          <article class="md:col-span-2 p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] border-l-[6px] border-l-tealBrand flex flex-col justify-between gap-2">
+            <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
+              “Foram 4 anos tendo aulas em grupo em escolas tradicionais e eu sentia que não estava evoluindo. Foi então que decidi ter aulas particulares, e isso mudou tudo: o tempo da aula é dedicado somente para mim, consigo voltar e revisar o que tenho dificuldade no meu ritmo e de um jeito muito mais leve e divertido.”
+            </p>
+            <div class="font-mono text-xs font-bold text-tealDark">— Michel</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 04: SIMULADOR INTERATIVO & TABELA DE INVESTIMENTO 2027        -->
+    <!-- =================================================================== -->
+    <section id="simulador" class="scroll-mt-20">
+      <div class="zine-card p-6 sm:p-8 pt-8">
+        <div class="washi-tape tape-teal"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+            04. Investimento 2027 — Monte seu Plano
+          </h2>
+          <span class="font-mono text-xs font-bold bg-tealSoft text-tealDark border-2 border-[#222222] px-3 py-1 rounded-full">
+            Simulador Interativo
+          </span>
+        </div>
+
+        <!-- SIMULADOR CLICÁVEL -->
+        <div class="bg-[#F0FDFA] border-2 border-[#222222] rounded-2xl p-5 sm:p-6 mb-7">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Controles (7 colunas) -->
+            <div class="lg:col-span-7 space-y-4">
+              <!-- Passo 1: Formato -->
+              <div>
+                <span class="block font-mono text-xs font-bold uppercase text-tealDark mb-2">1. Escolha o formato da aula:</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="sim-format-group">
+                  <button type="button" onclick="setSimFormat('individual')" data-val="individual"
+                    class="sim-fmt-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-tealBrand text-white cursor-pointer">
+                    👤 Individual
+                  </button>
+                  <button type="button" onclick="setSimFormat('duplas')" data-val="duplas"
+                    class="sim-fmt-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-white text-ink hover:bg-cream cursor-pointer">
+                    👥 Duplas*
+                  </button>
+                  <button type="button" onclick="setSimFormat('trios')" data-val="trios"
+                    class="sim-fmt-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-white text-ink hover:bg-cream cursor-pointer">
+                    👨‍👩‍👧 Trios*
+                  </button>
+                  <button type="button" onclick="setSimFormat('turmas')" data-val="turmas"
+                    class="sim-fmt-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-white text-ink hover:bg-cream cursor-pointer">
+                    🎓 Turmas*
+                  </button>
+                </div>
+              </div>
+
+              <!-- Passo 2: Carga horária semanal -->
+              <div>
+                <span class="block font-mono text-xs font-bold uppercase text-tealDark mb-2">2. Carga horária por semana:</span>
+                <div class="grid grid-cols-3 gap-2" id="sim-hours-group">
+                  <button type="button" onclick="setSimHours('1h')" data-val="1h"
+                    class="sim-hrs-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-tealBrand text-white cursor-pointer">
+                    1h / sem
+                  </button>
+                  <button type="button" onclick="setSimHours('1.5h')" data-val="1.5h"
+                    class="sim-hrs-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-white text-ink hover:bg-cream cursor-pointer">
+                    1,5h / sem
+                  </button>
+                  <button type="button" onclick="setSimHours('2h')" data-val="2h"
+                    class="sim-hrs-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-white text-ink hover:bg-cream cursor-pointer">
+                    2h / sem
+                  </button>
+                </div>
+              </div>
+
+              <!-- Passo 3: Duração (Semestral ou Anual com desconto) -->
+              <div>
+                <span class="block font-mono text-xs font-bold uppercase text-tealDark mb-2">3. Duração do plano:</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="sim-term-group">
+                  <button type="button" onclick="setSimTerm('semestral')" data-val="semestral"
+                    class="sim-trm-btn px-3.5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-white text-ink hover:bg-cream cursor-pointer">
+                    Plano Semestral (6x)
+                  </button>
+                  <button type="button" onclick="setSimTerm('anual')" data-val="anual"
+                    class="sim-trm-btn px-3.5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-yellowBrand text-ink cursor-pointer">
+                    ✨ Plano Anual (12x c/ desconto)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Resultado do Simulador (5 colunas) -->
+            <div class="lg:col-span-5 bg-white border-2 border-[#222222] rounded-2xl p-5 shadow-[0_5px_0_#222222] flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span id="sim-res-badge" class="font-mono text-[11px] font-bold bg-yellowBrand border border-[#222222] px-2.5 py-0.5 rounded-full">
+                    PLANO ANUAL • COM DESCONTO
+                  </span>
+                </div>
+                <h3 id="sim-res-title" class="font-display text-lg font-bold text-ink mt-1">
+                  Individual • 1h/semana
+                </h3>
+                <p id="sim-res-hours-detail" class="font-mono text-xs text-muted font-bold">
+                  42 horas no ano (21h por semestre)
+                </p>
+
+                <div class="mt-3 p-3.5 rounded-xl bg-cream border-2 border-[#222222]">
+                  <div id="sim-res-price" class="font-display text-3xl font-bold text-ink">
+                    12x R$ 325,00
+                  </div>
+                  <div id="sim-res-savings" class="text-xs font-extrabold text-tealDark mt-0.5">
+                    Você economiza R$ 300,00 no ano! 🎉
+                  </div>
+                </div>
+              </div>
+
+              <a id="sim-whatsapp-link"
+                 href="https://wa.me/5551999329595"
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full py-3 px-4 rounded-xl bg-tealBrand hover:bg-tealDark text-white font-display font-bold text-sm btn-pop flex items-center justify-center gap-2 text-center">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>Quero esse plano!</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABELA COMPLETA EM 4 CARDS LIMPOS (PARA QUEM QUER VER TUDO JUNTO) -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg sm:text-xl font-bold text-ink">
+              📋 Tabela Completa de Valores 2027 (por aluno)
+            </h3>
+            <span class="font-mono text-xs text-muted font-bold">Semestral (6x) vs. Anual (12x com desconto)</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Individual -->
+            <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
+              <div class="px-4 py-2.5 bg-tealBrand text-white font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
+                <span>👤 Individual</span>
+                <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">100% exclusivo</span>
+              </div>
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
+                  <tr>
+                    <th class="py-2 px-2">Carga</th>
+                    <th class="py-2 px-2">Semestral</th>
+                    <th class="py-2 px-2 bg-[#F0FDFA] text-tealDark">Anual (c/ desc.)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 350,00</td>
+                    <td class="py-2.5 px-2 bg-[#F0FDFA]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 325,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 470,00</td>
+                    <td class="py-2.5 px-2 bg-[#F0FDFA]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 435,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 550,00</td>
+                    <td class="py-2.5 px-2 bg-[#F0FDFA]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 510,00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Duplas -->
+            <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
+              <div class="px-4 py-2.5 bg-royalBrand text-white font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
+                <span>👥 Duplas*</span>
+                <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">por aluno</span>
+              </div>
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
+                  <tr>
+                    <th class="py-2 px-2">Carga</th>
+                    <th class="py-2 px-2">Semestral</th>
+                    <th class="py-2 px-2 bg-[#EFF6FF] text-royalBrand">Anual (c/ desc.)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 235,00</td>
+                    <td class="py-2.5 px-2 bg-[#EFF6FF]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 218,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 320,00</td>
+                    <td class="py-2.5 px-2 bg-[#EFF6FF]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 298,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 390,00</td>
+                    <td class="py-2.5 px-2 bg-[#EFF6FF]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 360,00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Trios -->
+            <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
+              <div class="px-4 py-2.5 bg-yellowBrand text-ink font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
+                <span>👨‍👩‍👧 Trios*</span>
+                <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">por aluno</span>
+              </div>
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
+                  <tr>
+                    <th class="py-2 px-2">Carga</th>
+                    <th class="py-2 px-2">Semestral</th>
+                    <th class="py-2 px-2 bg-yellowSoft text-amber-900">Anual (c/ desc.)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 215,00</td>
+                    <td class="py-2.5 px-2 bg-yellowSoft"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 200,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 300,00</td>
+                    <td class="py-2.5 px-2 bg-yellowSoft"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 280,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 375,00</td>
+                    <td class="py-2.5 px-2 bg-yellowSoft"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 350,00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Turmas -->
+            <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
+              <div class="px-4 py-2.5 bg-pinkBrand text-ink font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
+                <span>🎓 Turmas*</span>
+                <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">por aluno</span>
+              </div>
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
+                  <tr>
+                    <th class="py-2 px-2">Carga</th>
+                    <th class="py-2 px-2">Semestral</th>
+                    <th class="py-2 px-2 bg-[#FDF2F8] text-pinkDark">Anual (c/ desc.)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 185,00</td>
+                    <td class="py-2.5 px-2 bg-[#FDF2F8]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 170,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 260,00</td>
+                    <td class="py-2.5 px-2 bg-[#FDF2F8]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 240,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 325,00</td>
+                    <td class="py-2.5 px-2 bg-[#FDF2F8]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 300,00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <!-- Detalhes de Pagamento + Botão Calendário 2027 -->
           <div class="p-4 rounded-2xl bg-yellowSoft border-2 border-dashed border-amber-500 text-xs sm:text-sm text-ink font-semibold leading-relaxed flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -128,7 +710,87 @@
         </div>
       </div>
     </section>
-<!-- ... existing code ... -->
+
+    <!-- =================================================================== -->
+    <!-- SEÇÃO 05: FAQ INTERATIVO (ACORDEÃO ABRE E FECHA)                    -->
+    <!-- =================================================================== -->
+    <section id="faq" class="scroll-mt-20">
+      <div class="zine-card p-6 sm:p-8 pt-8">
+        <div class="washi-tape tape-royal"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+            05. Dúvidas Frequentes (FAQ)
+          </h2>
+          <span class="font-mono text-xs font-bold bg-royalSoft text-royalBrand border-2 border-[#222222] px-3 py-1 rounded-full">
+            Clique para abrir
+          </span>
+        </div>
+
+        <div class="space-y-3" id="faq-accordion">
+          <!-- Item 1 -->
+          <div class="rounded-2xl border-2 border-[#222222] bg-[#FAF8F5] overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer hover:bg-cream transition">
+              <span>Posso alterar o dia e horário das aulas durante o semestre?</span>
+              <i class="fa-solid fa-chevron-down text-tealBrand transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-muted font-semibold leading-relaxed border-t border-dashed border-slate-300 pt-3">
+              Sim, desde que haja disponibilidade de agenda de ambas as partes.
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="rounded-2xl border-2 border-[#222222] bg-[#FAF8F5] overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer hover:bg-cream transition">
+              <span>O que acontece se eu faltar a alguma aula?</span>
+              <i class="fa-solid fa-chevron-down text-tealBrand transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-muted font-semibold leading-relaxed border-t border-dashed border-slate-300 pt-3">
+              Aulas desmarcadas com pelo menos <strong>24h de antecedência</strong> têm direito a reposição em até 30 dias, conforme disponibilidade de agenda.
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="rounded-2xl border-2 border-[#222222] bg-[#FAF8F5] overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer hover:bg-cream transition">
+              <span>E se eu precisar rescindir o contrato?</span>
+              <i class="fa-solid fa-chevron-down text-tealBrand transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-muted font-semibold leading-relaxed border-t border-dashed border-slate-300 pt-3">
+              Pedimos aviso prévio de 30 dias. Cancelamentos sem aviso prévio estão sujeitos a multa contratual.
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="rounded-2xl border-2 border-[#222222] bg-[#FAF8F5] overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer hover:bg-cream transition">
+              <span>Faço aula em dupla. E se minha dupla desistir do curso?</span>
+              <i class="fa-solid fa-chevron-down text-tealBrand transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-muted font-semibold leading-relaxed border-t border-dashed border-slate-300 pt-3">
+              Você pode indicar outra pessoa para substituir sua dupla ou migrar para o formato individual.
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="rounded-2xl border-2 border-[#222222] bg-[#FAF8F5] overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)"
+              class="w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer hover:bg-cream transition">
+              <span>Em quanto tempo vou ficar fluente em inglês?</span>
+              <i class="fa-solid fa-chevron-down text-tealBrand transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer hidden px-5 pb-4 text-xs sm:text-sm text-muted font-semibold leading-relaxed border-t border-dashed border-slate-300 pt-3">
+              A fluência depende da sua dedicação e contato com o idioma fora da aula. Montamos juntos um plano semanal personalizado trabalhando as 4 habilidades (fala, escuta, leitura e escrita) para você evoluir com segurança no seu ritmo!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- =================================================================== -->
     <!-- BANNER FINAL DE CONTATO CLICÁVEL                                    -->
     <!-- =================================================================== -->
@@ -226,7 +888,150 @@
       <div id="cal2027-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </div>
   </div>
-<!-- ... existing code ... -->
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DO SIMULADOR, ACORDEÃO FAQ, MODAIS E WHATSAPP              -->
+  <!-- ===================================================================== -->
+  <script>
+    const pricingData = {
+      individual: {
+        label: 'Individual',
+        '1h': { sem: 350, anu: 325 },
+        '1.5h': { sem: 470, anu: 435 },
+        '2h': { sem: 550, anu: 510 }
+      },
+      duplas: {
+        label: 'Duplas (por aluno)',
+        '1h': { sem: 235, anu: 218 },
+        '1.5h': { sem: 320, anu: 298 },
+        '2h': { sem: 390, anu: 360 }
+      },
+      trios: {
+        label: 'Trios (por aluno)',
+        '1h': { sem: 215, anu: 200 },
+        '1.5h': { sem: 300, anu: 280 },
+        '2h': { sem: 375, anu: 350 }
+      },
+      turmas: {
+        label: 'Turmas (por aluno)',
+        '1h': { sem: 185, anu: 170 },
+        '1.5h': { sem: 260, anu: 240 },
+        '2h': { sem: 325, anu: 300 }
+      }
+    };
+
+    const hoursDetailMap = {
+      '1h': { label: '1h/semana', semHours: '21h no semestre', anuHours: '42h no ano (21h por semestre)' },
+      '1.5h': { label: '1,5h/semana', semHours: '31,5h no semestre', anuHours: '63h no ano (31,5h por semestre)' },
+      '2h': { label: '2h/semana', semHours: '42h no semestre', anuHours: '84h no ano (42h por semestre)' }
+    };
+
+    let simState = {
+      format: 'individual',
+      hours: '1h',
+      term: 'anual'
+    };
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function setSimFormat(fmt) {
+      simState.format = fmt;
+      document.querySelectorAll('.sim-fmt-btn').forEach(btn => {
+        const active = btn.dataset.val === fmt;
+        btn.className = active
+          ? 'sim-fmt-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-tealBrand text-white cursor-pointer'
+          : 'sim-fmt-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-white text-ink hover:bg-cream cursor-pointer';
+      });
+      updateSimulator();
+    }
+
+    function setSimHours(hrs) {
+      simState.hours = hrs;
+      document.querySelectorAll('.sim-hrs-btn').forEach(btn => {
+        const active = btn.dataset.val === hrs;
+        btn.className = active
+          ? 'sim-hrs-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-tealBrand text-white cursor-pointer'
+          : 'sim-hrs-btn px-3 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-white text-ink hover:bg-cream cursor-pointer';
+      });
+      updateSimulator();
+    }
+
+    function setSimTerm(trm) {
+      simState.term = trm;
+      document.querySelectorAll('.sim-trm-btn').forEach(btn => {
+        const active = btn.dataset.val === trm;
+        if (active) {
+          btn.className = trm === 'anual'
+            ? 'sim-trm-btn px-3.5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-yellowBrand text-ink cursor-pointer'
+            : 'sim-trm-btn px-3.5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-tealBrand text-white cursor-pointer';
+        } else {
+          btn.className = 'sim-trm-btn px-3.5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 border-[#222222] bg-white text-ink hover:bg-cream cursor-pointer';
+        }
+      });
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const fmtObj = pricingData[simState.format];
+      const hrsObj = hoursDetailMap[simState.hours];
+      const priceObj = fmtObj[simState.hours];
+
+      const badgeEl = document.getElementById('sim-res-badge');
+      const titleEl = document.getElementById('sim-res-title');
+      const hoursEl = document.getElementById('sim-res-hours-detail');
+      const priceEl = document.getElementById('sim-res-price');
+      const savingsEl = document.getElementById('sim-res-savings');
+      const waLink = document.getElementById('sim-whatsapp-link');
+
+      titleEl.textContent = `${fmtObj.label} • ${hrsObj.label}`;
+
+      let priceStr = '';
+      if (simState.term === 'anual') {
+        const annualSavings = (priceObj.sem - priceObj.anu) * 12;
+        priceStr = `12x ${formatBRL(priceObj.anu)}`;
+        badgeEl.textContent = 'PLANO ANUAL • COM DESCONTO';
+        badgeEl.className = 'font-mono text-[11px] font-bold bg-yellowBrand border border-[#222222] px-2.5 py-0.5 rounded-full';
+        hoursEl.textContent = hrsObj.anuHours;
+        priceEl.textContent = priceStr;
+        savingsEl.textContent = `Você economiza ${formatBRL(annualSavings)} no ano! 🎉`;
+        savingsEl.className = 'text-xs font-extrabold text-tealDark mt-0.5';
+      } else {
+        priceStr = `6x ${formatBRL(priceObj.sem)}`;
+        badgeEl.textContent = 'PLANO SEMESTRAL • 6 PARCELAS';
+        badgeEl.className = 'font-mono text-[11px] font-bold bg-tealSoft text-tealDark border border-[#222222] px-2.5 py-0.5 rounded-full';
+        hoursEl.textContent = hrsObj.semHours;
+        priceEl.textContent = priceStr;
+        savingsEl.textContent = 'Vencimento todo dia 10 (PIX ou Boleto)';
+        savingsEl.className = 'text-xs font-bold text-muted mt-0.5';
+      }
+
+      const msg = `Oi Mari! Vi a proposta 2027 e tenho interesse no plano ${fmtObj.label} • ${hrsObj.label} • ${simState.term === 'anual' ? 'Anual' : 'Semestral'} (${priceStr}). Podemos agendar nossa conversa inicial?`;
+      waLink.href = `https://wa.me/5551999329595?text=${encodeURIComponent(msg)}`;
+    }
+
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('i');
+      const isHidden = answer.classList.contains('hidden');
+      answer.classList.toggle('hidden');
+      icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function copyContactEmail() {
+      const temp = document.createElement('input');
+      temp.value = 'teachermari@acoupleteachers.com';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      const box = document.getElementById('toast-box');
+      const toast = document.createElement('div');
+      toast.className = 'bg-ink text-white border-2 border-[#222222] rounded-2xl px-4 py-3 shadow-xl text-xs font-extrabold flex items-center gap-2 pointer-events-auto';
+      toast.innerHTML = '<i class="fa-solid fa-circle-check text-yellowBrand"></i><span>E-mail teachermari@acoupleteachers.com copiado! 📋</span>';
+      box.appendChild(toast);
       setTimeout(() => toast.remove(), 3000);
     }
 

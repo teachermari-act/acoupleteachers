@@ -339,79 +339,95 @@
           </div>
         </div>
 
-        <!-- 4 Ferramentas Clicáveis (incluindo Simulador do Flui Homeworks!) -->
-        <div class="flex items-center justify-between mb-2.5">
-          <span class="font-mono text-xs font-bold text-amber-800 uppercase">✦ Clique nos cartões abaixo para testar e ver exemplos reais:</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <button type="button" onclick="openDemoModal('notebook')"
-            class="text-left p-4 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
-            <div>
-              <strong class="block font-display text-base font-bold text-ink mb-1">📔 Caderno Digital &amp; Feedback</strong>
-              <span class="text-xs sm:text-sm text-muted font-semibold">Vocabulário novo, pronúncia e gramática anotados em cada aula.</span>
-            </div>
-            <span class="font-mono text-xs font-bold text-tealDark inline-flex items-center gap-1 pt-1">
-              <span>Ver exemplo por dentro</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            </span>
-          </button>
-
-          <button type="button" onclick="openDemoModal('planner')"
-            class="text-left p-4 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
-            <div>
-              <strong class="block font-display text-base font-bold text-ink mb-1">🗓️ Weekly Study Planner</strong>
-              <span class="text-xs sm:text-sm text-muted font-semibold">Plano semanal personalizado para encaixar o inglês na rotina.</span>
-            </div>
-            <span class="font-mono text-xs font-bold text-royalBrand inline-flex items-center gap-1 pt-1">
-              <span>Ver exemplo por dentro</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            </span>
-          </button>
-
-          <button type="button" onclick="openDemoModal('flui')"
-            class="text-left p-4 rounded-2xl bg-fluiSoft/80 hover:bg-fluiSoft border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <strong class="font-display text-base font-bold text-ink">🌿 Plataforma Flui Homeworks</strong>
-                <span class="font-mono text-[10px] font-bold bg-fluiOlive text-white px-2 py-0.5 rounded-full">App de Prática</span>
+        <!-- 5 Ferramentas Clicáveis (largura completa, bem espaçadas!) -->
+        <div class="pt-4 border-t-2 border-dashed border-slate-300">
+          <span class="block font-mono text-xs font-bold text-amber-800 uppercase mb-3">✦ Clique nos cartões abaixo para testar e ver exemplos reais:</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <button type="button" onclick="openDemoModal('popenglish')"
+              class="text-left p-4 rounded-2xl bg-pinkSoft/75 hover:bg-pinkSoft border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <strong class="font-display text-base font-bold text-ink">🍿 POP English</strong>
+                  <span class="font-mono text-[10px] font-bold bg-pinkDark text-white px-2 py-0.5 rounded-full">Exclusivo Alunos</span>
+                </div>
+                <span class="text-xs sm:text-sm text-muted font-semibold">Plataforma exclusiva para alunos praticarem inglês com trechos de séries e filmes!</span>
               </div>
-              <span class="text-xs sm:text-sm text-muted font-semibold">Exercícios interativos de escuta, vocabulário, formação de frases e pronúncia no celular.</span>
-            </div>
-            <span class="font-mono text-xs font-bold text-fluiOlive inline-flex items-center gap-1 pt-1">
-              <span>Experimentar simulação do Flui</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            </span>
-          </button>
+              <span class="font-mono text-xs font-bold text-pinkDark inline-flex items-center gap-1 pt-1">
+                <span>Ver como funciona por dentro</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </span>
+            </button>
 
-          <button type="button" onclick="openDemoModal('games')"
-            class="text-left p-4 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
-            <div>
-              <strong class="block font-display text-base font-bold text-ink mb-1">🎮 Aulas Gamificadas</strong>
-              <span class="text-xs sm:text-sm text-muted font-semibold">Plataformas internacionais (<em>ESL Brains, Kahoot, Wordwall, Baamboozle</em>).</span>
-            </div>
-            <span class="font-mono text-xs font-bold text-pinkDark inline-flex items-center gap-1 pt-1">
-              <span>Testar mini-quiz (Nível A1)</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-            </span>
-          </button>
+            <button type="button" onclick="openDemoModal('notebook')"
+              class="text-left p-4 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
+              <div>
+                <strong class="block font-display text-base font-bold text-ink mb-1">📔 Caderno Digital &amp; Feedback</strong>
+                <span class="text-xs sm:text-sm text-muted font-semibold">Vocabulário novo, pronúncia e gramática anotados em cada aula.</span>
+              </div>
+              <span class="font-mono text-xs font-bold text-tealDark inline-flex items-center gap-1 pt-1">
+                <span>Ver exemplo por dentro</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </span>
+            </button>
+
+            <button type="button" onclick="openDemoModal('planner')"
+              class="text-left p-4 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
+              <div>
+                <strong class="block font-display text-base font-bold text-ink mb-1">🗓️ Weekly Study Planner</strong>
+                <span class="text-xs sm:text-sm text-muted font-semibold">Plano semanal personalizado para encaixar o inglês na rotina.</span>
+              </div>
+              <span class="font-mono text-xs font-bold text-royalBrand inline-flex items-center gap-1 pt-1">
+                <span>Ver exemplo por dentro</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </span>
+            </button>
+
+            <button type="button" onclick="openDemoModal('flui')"
+              class="text-left p-4 rounded-2xl bg-fluiSoft/80 hover:bg-fluiSoft border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <strong class="font-display text-base font-bold text-ink">🌿 Plataforma Flui Homeworks</strong>
+                  <span class="font-mono text-[10px] font-bold bg-fluiOlive text-white px-2 py-0.5 rounded-full">App de Prática</span>
+                </div>
+                <span class="text-xs sm:text-sm text-muted font-semibold">Exercícios interativos de escuta, vocabulário, formação de frases e pronúncia no celular.</span>
+              </div>
+              <span class="font-mono text-xs font-bold text-fluiOlive inline-flex items-center gap-1 pt-1">
+                <span>Experimentar simulação do Flui</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </span>
+            </button>
+
+            <button type="button" onclick="openDemoModal('games')"
+              class="sm:col-span-2 p-4 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2 text-left">
+              <div>
+                <strong class="block font-display text-base font-bold text-ink mb-1">🎮 Aulas Gamificadas</strong>
+                <span class="text-xs sm:text-sm text-muted font-semibold">Dinâmicas e jogos de plataformas internacionais (<em>ESL Brains, Kahoot, Wordwall, Baamboozle</em>) para fixar o conteúdo de forma leve.</span>
+              </div>
+              <span class="font-mono text-xs font-bold text-pinkDark inline-flex items-center gap-1 pt-1">
+                <span>Testar mini-quiz (Nível A1)</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SEÇÃO 03: DEPOIMENTOS REAIS (CARROSSEL ARRASTÁVEL LADO A LADO)      -->
+    <!-- SEÇÃO 03: DEPOIMENTOS EM CARROSSEL ARRASTÁVEL                       -->
     <!-- =================================================================== -->
     <section id="depoimentos" class="scroll-mt-20">
       <div class="zine-card p-6 sm:p-8 pt-8">
         <div class="washi-tape tape-yellow"></div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b-2 border-dashed border-slate-300">
           <div>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
               03. O que dizem nossos alunos
             </h2>
-            <p class="text-xs font-bold text-muted mt-0.5">Arraste para o lado ou use as setas para ler todas as histórias 💛</p>
+            <p class="text-xs text-muted font-semibold mt-0.5">Arraste para o lado ou use as setas para ler os depoimentos 💛</p>
           </div>
+
           <div class="flex items-center gap-2">
             <button type="button" onclick="scrollTestimonials(-1)" aria-label="Depoimento anterior"
               class="w-9 h-9 rounded-xl bg-cream hover:bg-creamDark border-2 border-[#222222] text-ink font-bold flex items-center justify-center cursor-pointer transition">
@@ -424,51 +440,47 @@
           </div>
         </div>
 
-        <!-- Faixa Horizontal Arrastável (Snap Scroll) -->
-        <div id="testimonials-track"
-          class="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scroll-smooth"
-          style="scrollbar-width: thin;">
-
+        <!-- Trilha Horizontal Arrastável -->
+        <div id="testimonials-track" class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 scroll-smooth" style="scrollbar-width: thin;">
           <!-- Ana Terra -->
-          <article class="snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[46%] p-5 rounded-2xl bg-yellowSoft/75 border-2 border-[#222222] border-l-[6px] border-l-amber-400 flex flex-col justify-between gap-3">
+          <article class="snap-start shrink-0 w-[85%] sm:w-[360px] p-5 rounded-2xl bg-yellowSoft/75 border-2 border-[#222222] border-l-[6px] border-l-amber-400 flex flex-col justify-between gap-3">
             <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
-              “Antes de começar, eu me sentia uma completa ignorante em inglês. Hoje, já não me sinto assim. O que eu mais gosto nas aulas é a magia e a conexão entre aluna e professora. A gente ri, brinca com o aprendizado e a aula fica linda e leve. Eu adoro estudar e descobrir o que está por trás de cada música que traduzimos. Saí da pura ignorância para uma pessoa que já tem uma certa noção — e ainda quero mais, mais e mais! 💛”
+              “Antes de começar, eu me sentia uma completa ignorante em inglês. Hoje, já não me sinto assim. O que eu mais gosto nas aulas é a magia e a conexão entre aluna e professora. A gente ri, brinca com o aprendizado e a aula fica linda e leve. Saí da pura ignorância para uma pessoa que já tem uma certa noção — e ainda quero mais, mais e mais! 💛”
             </p>
             <div class="font-mono text-xs font-bold text-amber-900">— Ana Terra</div>
           </article>
 
           <!-- Nadielen -->
-          <article class="snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[46%] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-pinkBrand flex flex-col justify-between gap-3">
+          <article class="snap-start shrink-0 w-[85%] sm:w-[360px] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-pinkBrand flex flex-col justify-between gap-3">
             <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
-              “A aula é engraçada, sem cobranças e feita de um jeitinho especial para cada aluno. Não se vê o tempo passar ao mesmo tempo em que se aprende muito a cada minuto. Todo avanço que eu tive, mesmo me sentindo insegura em relação ao inglês, foi muito comemorado e motivado para ir ainda mais longe. O mundo seria melhor com mais Maris ou Luises por aí!”
+              “A aula é engraçada, sem cobranças e feita de um jeitinho especial para cada aluno. Não se vê o tempo passar ao mesmo tempo em que se aprende muito a cada minuto. Todo avanço que eu tive, mesmo me sentindo insegura, foi muito comemorado e motivado. O mundo seria melhor com mais Maris ou Luises por aí!”
             </p>
             <div class="font-mono text-xs font-bold text-pinkDark">— Nadielen</div>
           </article>
 
           <!-- Gustavo -->
-          <article class="snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[46%] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-royalBrand flex flex-col justify-between gap-3">
+          <article class="snap-start shrink-0 w-[85%] sm:w-[360px] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-royalBrand flex flex-col justify-between gap-3">
             <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
-              “Eu possuía uma certa facilidade para ouvir, porém uma trava gigantesca para falar em inglês, sentia muita vergonha de cometer erros e não me sentia confortável em ter aula com diversas outras pessoas. Ter aulas particulares foi a melhor opção: pude focar no meu próprio ritmo e ir pegando confiança sem sentir qualquer julgamento. Hoje me sinto muito mais seguro para oportunidades no exterior.”
+              “Eu possuía facilidade para ouvir, porém uma trava gigantesca para falar em inglês e sentia muita vergonha de cometer erros. Ter aulas particulares foi a melhor opção: pude focar no meu próprio ritmo e pegar confiança sem sentir qualquer julgamento. Hoje me sinto muito mais seguro para oportunidades no exterior.”
             </p>
             <div class="font-mono text-xs font-bold text-royalBrand">— Gustavo</div>
           </article>
 
           <!-- Giulia -->
-          <article class="snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[46%] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-tealBrand flex flex-col justify-between gap-3">
+          <article class="snap-start shrink-0 w-[85%] sm:w-[360px] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-tealBrand flex flex-col justify-between gap-3">
             <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
-              “Quando conheci a Mari e o método que ela e o Luís usam no A Couple Teachers, foi a solução perfeita: temática das aulas totalmente personalizada com os meus interesses, horários que se ajustaram na minha agenda e material feito 100% pra mim. Já notei resultados muito bons em tempo recorde, e a Mari sempre se faz presente no meu dia a dia, inclusive profissionalmente.”
+              “Quando conheci a Mari e o método que ela e o Luís usam no A Couple Teachers, foi a solução perfeita: temática personalizada com os meus interesses, horários ajustados na minha agenda e material feito 100% pra mim. Já notei resultados ótimos em tempo recorde, e a Mari sempre me dá todo suporte no dia a dia.”
             </p>
             <div class="font-mono text-xs font-bold text-tealDark">— Giulia</div>
           </article>
 
-          <!-- Michel -->
-          <article class="snap-start shrink-0 w-[86%] sm:w-[48%] lg:w-[46%] p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] border-l-[6px] border-l-tealBrand flex flex-col justify-between gap-3">
+          <!-- Michel (equilibrado, com mais detalhes sem ficar gigante) -->
+          <article class="snap-start shrink-0 w-[85%] sm:w-[390px] p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] border-l-[6px] border-l-tealBrand flex flex-col justify-between gap-3">
             <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
-              “Foram 4 anos tendo aulas em grupo em escolas tradicionais e eu sentia que não estava evoluindo. Foi então que decidi ter aulas particulares, e isso mudou tudo: o tempo da aula é dedicado somente para mim, consigo voltar e revisar o que tenho dificuldade no meu ritmo e de um jeito muito mais leve e divertido.”
+              “Foram 4 anos tendo aulas em grupo em escolas tradicionais e eu sentia que não estava evoluindo. Foi então que decidi ter aulas particulares, e isso mudou tudo: sinto uma evolução muito maior em menos tempo, o tempo da aula é dedicado somente para mim, consigo revisar no meu ritmo e aprender de um jeito muito mais leve e divertido.”
             </p>
             <div class="font-mono text-xs font-bold text-tealDark">— Michel</div>
           </article>
-
         </div>
       </div>
     </section>
@@ -588,170 +600,184 @@
           </div>
         </div>
 
-        <!-- TABELA COMPLETA RECOLHÍVEL ("ESCONDIDA" PARA VISUAL LIMPO) -->
-        <div class="space-y-4">
+        <!-- BOTÃO PARA EXPANDIR/RECOLHER A TABELA COMPLETA DE VALORES -->
+        <div class="mb-5">
           <button type="button" onclick="toggleFullPriceTable()"
-            class="w-full py-3.5 px-5 rounded-2xl bg-cream hover:bg-creamDark border-2 border-[#222222] font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer transition">
-            <span class="flex items-center gap-2">
-              <span>📋</span>
-              <span>Ver tabela completa com todos os valores 2027</span>
-            </span>
+            class="w-full py-3 px-4 rounded-2xl bg-[#FAF8F5] hover:bg-cream border-2 border-[#222222] font-display font-bold text-sm text-ink flex items-center justify-between gap-2 cursor-pointer transition">
+            <span>📋 Ver tabela completa com todos os valores 2027 (Semestral vs. Anual)</span>
             <span class="inline-flex items-center gap-1.5 font-mono text-xs text-tealDark">
               <span id="table-toggle-label">Abrir tabela</span>
               <i id="table-toggle-icon" class="fa-solid fa-chevron-down transition-transform duration-200"></i>
             </span>
           </button>
 
-          <div id="full-price-table-wrapper" class="hidden space-y-4 pt-1">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <!-- Individual -->
-              <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
-                <div class="px-4 py-2.5 bg-tealBrand text-white font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
-                  <span>👤 Individual</span>
-                  <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">100% exclusivo</span>
-                </div>
-                <table class="w-full text-center text-xs sm:text-sm">
-                  <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
-                    <tr>
-                      <th class="py-2 px-2">Carga</th>
-                      <th class="py-2 px-2">Semestral</th>
-                      <th class="py-2 px-2 bg-[#F0FDFA] text-tealDark">Anual (c/ desc.)</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 350,00</td>
-                      <td class="py-2.5 px-2 bg-[#F0FDFA]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 325,00</span></td>
-                    </tr>
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 470,00</td>
-                      <td class="py-2.5 px-2 bg-[#F0FDFA]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 435,00</span></td>
-                    </tr>
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 550,00</td>
-                      <td class="py-2.5 px-2 bg-[#F0FDFA]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 510,00</span></td>
-                    </tr>
-                  </tbody>
-                </table>
+          <div id="full-price-table-wrapper" class="hidden mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Individual -->
+            <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
+              <div class="px-4 py-2.5 bg-tealBrand text-white font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
+                <span>👤 Individual</span>
+                <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">100% exclusivo</span>
               </div>
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
+                  <tr>
+                    <th class="py-2 px-2">Carga</th>
+                    <th class="py-2 px-2">Semestral</th>
+                    <th class="py-2 px-2 bg-[#F0FDFA] text-tealDark">Anual (c/ desc.)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 350,00</td>
+                    <td class="py-2.5 px-2 bg-[#F0FDFA]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 325,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 470,00</td>
+                    <td class="py-2.5 px-2 bg-[#F0FDFA]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 435,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 550,00</td>
+                    <td class="py-2.5 px-2 bg-[#F0FDFA]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 510,00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-              <!-- Duplas -->
-              <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
-                <div class="px-4 py-2.5 bg-royalBrand text-white font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
-                  <span>👥 Duplas*</span>
-                  <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">por aluno</span>
-                </div>
-                <table class="w-full text-center text-xs sm:text-sm">
-                  <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
-                    <tr>
-                      <th class="py-2 px-2">Carga</th>
-                      <th class="py-2 px-2">Semestral</th>
-                      <th class="py-2 px-2 bg-[#EFF6FF] text-royalBrand">Anual (c/ desc.)</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 235,00</td>
-                      <td class="py-2.5 px-2 bg-[#EFF6FF]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 218,00</span></td>
-                    </tr>
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 320,00</td>
-                      <td class="py-2.5 px-2 bg-[#EFF6FF]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 298,00</span></td>
-                    </tr>
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 390,00</td>
-                      <td class="py-2.5 px-2 bg-[#EFF6FF]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 360,00</span></td>
-                    </tr>
-                  </tbody>
-                </table>
+            <!-- Duplas -->
+            <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
+              <div class="px-4 py-2.5 bg-royalBrand text-white font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
+                <span>👥 Duplas*</span>
+                <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">por aluno</span>
               </div>
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
+                  <tr>
+                    <th class="py-2 px-2">Carga</th>
+                    <th class="py-2 px-2">Semestral</th>
+                    <th class="py-2 px-2 bg-[#EFF6FF] text-royalBrand">Anual (c/ desc.)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 235,00</td>
+                    <td class="py-2.5 px-2 bg-[#EFF6FF]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 218,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 320,00</td>
+                    <td class="py-2.5 px-2 bg-[#EFF6FF]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 298,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 390,00</td>
+                    <td class="py-2.5 px-2 bg-[#EFF6FF]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 360,00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-              <!-- Trios -->
-              <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
-                <div class="px-4 py-2.5 bg-yellowBrand text-ink font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
-                  <span>👨‍👩‍👧 Trios*</span>
-                  <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">por aluno</span>
-                </div>
-                <table class="w-full text-center text-xs sm:text-sm">
-                  <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
-                    <tr>
-                      <th class="py-2 px-2">Carga</th>
-                      <th class="py-2 px-2">Semestral</th>
-                      <th class="py-2 px-2 bg-yellowSoft text-amber-900">Anual (c/ desc.)</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 215,00</td>
-                      <td class="py-2.5 px-2 bg-yellowSoft"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 200,00</span></td>
-                    </tr>
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 300,00</td>
-                      <td class="py-2.5 px-2 bg-yellowSoft"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 280,00</span></td>
-                    </tr>
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 375,00</td>
-                      <td class="py-2.5 px-2 bg-yellowSoft"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 350,00</span></td>
-                    </tr>
-                  </tbody>
-                </table>
+            <!-- Trios -->
+            <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
+              <div class="px-4 py-2.5 bg-yellowBrand text-ink font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
+                <span>👨‍👩‍👧 Trios*</span>
+                <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">por aluno</span>
               </div>
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
+                  <tr>
+                    <th class="py-2 px-2">Carga</th>
+                    <th class="py-2 px-2">Semestral</th>
+                    <th class="py-2 px-2 bg-yellowSoft text-amber-900">Anual (c/ desc.)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 215,00</td>
+                    <td class="py-2.5 px-2 bg-yellowSoft"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 200,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 300,00</td>
+                    <td class="py-2.5 px-2 bg-yellowSoft"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 280,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 375,00</td>
+                    <td class="py-2.5 px-2 bg-yellowSoft"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 350,00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-              <!-- Turmas -->
-              <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
-                <div class="px-4 py-2.5 bg-pinkBrand text-ink font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
-                  <span>🎓 Turmas*</span>
-                  <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">por aluno</span>
-                </div>
-                <table class="w-full text-center text-xs sm:text-sm">
-                  <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
-                    <tr>
-                      <th class="py-2 px-2">Carga</th>
-                      <th class="py-2 px-2">Semestral</th>
-                      <th class="py-2 px-2 bg-[#FDF2F8] text-pinkDark">Anual (c/ desc.)</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 185,00</td>
-                      <td class="py-2.5 px-2 bg-[#FDF2F8]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 170,00</span></td>
-                    </tr>
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 260,00</td>
-                      <td class="py-2.5 px-2 bg-[#FDF2F8]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 240,00</span></td>
-                    </tr>
-                    <tr>
-                      <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
-                      <td class="py-2.5 px-2">6x R$ 325,00</td>
-                      <td class="py-2.5 px-2 bg-[#FDF2F8]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 300,00</span></td>
-                    </tr>
-                  </tbody>
-                </table>
+            <!-- Turmas -->
+            <div class="rounded-2xl border-2 border-[#222222] overflow-hidden bg-white">
+              <div class="px-4 py-2.5 bg-pinkBrand text-ink font-display font-bold text-base flex items-center justify-between border-b-2 border-[#222222]">
+                <span>🎓 Turmas*</span>
+                <span class="font-mono text-xs bg-white text-ink px-2.5 py-0.5 rounded-full border border-[#222222]">por aluno</span>
               </div>
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-cream border-b border-slate-300 font-mono text-[11px] uppercase text-muted">
+                  <tr>
+                    <th class="py-2 px-2">Carga</th>
+                    <th class="py-2 px-2">Semestral</th>
+                    <th class="py-2 px-2 bg-[#FDF2F8] text-pinkDark">Anual (c/ desc.)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-dashed divide-slate-300 font-bold">
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1h/sem<span class="block font-mono text-[10px] text-muted">21h / 42h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 185,00</td>
+                    <td class="py-2.5 px-2 bg-[#FDF2F8]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 170,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">1,5h/sem<span class="block font-mono text-[10px] text-muted">31,5h / 63h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 260,00</td>
+                    <td class="py-2.5 px-2 bg-[#FDF2F8]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 240,00</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-2 bg-[#FAF8F5]">2h/sem<span class="block font-mono text-[10px] text-muted">42h / 84h</span></td>
+                    <td class="py-2.5 px-2">6x R$ 325,00</td>
+                    <td class="py-2.5 px-2 bg-[#FDF2F8]"><span class="bg-yellowBrand px-2 py-0.5 rounded-md">12x R$ 300,00</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalhes de Pagamento & Benefícios Organizados em Grade + Botão Calendário 2027 -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-yellowSoft border-2 border-dashed border-amber-500 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-ink font-semibold">
+            <div class="p-3 rounded-xl bg-white/90 border border-amber-300">
+              <strong class="font-display text-ink block mb-0.5">💳 Pagamento &amp; Parcelas</strong>
+              <span>Valores por aluno. Vencimento todo <strong>dia 10</strong> (PIX ou Boleto). Consulte opções à vista ou 3x–5x.</span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white/90 border border-amber-300">
+              <strong class="font-display text-pinkDark block mb-0.5">🍿 Bônus POP English</strong>
+              <span>Todos os alunos ganham acesso gratuito para praticar com séries e filmes!</span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white/90 border border-amber-300">
+              <strong class="font-display text-fluiOlive block mb-0.5">🌿 Flui Homeworks</strong>
+              <span>Incluso grátis no <strong>Plano Anual</strong> (opcional por R$ 10/mês nos semestrais).</span>
+            </div>
+
+            <div class="p-3 rounded-xl bg-white/90 border border-amber-300">
+              <strong class="font-display text-tealDark block mb-0.5">🗓️ Semestres 2027</strong>
+              <span>1º Sem: <strong>11/01 a 18/06</strong><br>2º Sem: <strong>05/07 a 14/12</strong></span>
             </div>
           </div>
 
-          <!-- Detalhes de Pagamento + Botão Calendário 2027 -->
-          <div class="p-4 rounded-2xl bg-yellowSoft border-2 border-dashed border-amber-500 text-xs sm:text-sm text-ink font-semibold leading-relaxed flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <strong>*Valores individuais por aluno.</strong> Para pagamento à vista (com desconto extra) ou outras opções de parcelamento (5x, 4x, 3x...), entre em contato.<br>
-              <strong>• Plataforma Flui Homeworks:</strong> inclusa gratuitamente no <strong>Plano Anual</strong> (opcional por R$ 10/mês nos planos semestrais).<br>
-              <strong>• Forma de Pagamento:</strong> realizado sempre de forma adiantada até o <strong>dia 10 de cada mês</strong> via PIX ou Boleto Bancário.<br>
-              <strong>• Calendário 2027:</strong> 1º Semestre de <strong>11/01 a 18/06/2027</strong> • 2º Semestre de <strong>05/07 a 14/12/2027</strong>.
-            </div>
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1">
+            <span class="font-mono text-[11px] font-bold text-amber-950">*Valores individuais por aluno em duplas, trios ou turmas.</span>
             <button type="button" onclick="openCalendar2027Modal()"
-              class="shrink-0 px-4 py-3 rounded-2xl bg-white hover:bg-cream text-ink font-display font-bold text-xs sm:text-sm btn-pop flex items-center justify-center gap-2 cursor-pointer">
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white hover:bg-cream text-ink font-display font-bold text-xs sm:text-sm btn-pop flex items-center justify-center gap-2 cursor-pointer">
               <span>🗓️ Ver Calendário Oficial 2027</span>
             </button>
           </div>
@@ -1572,6 +1598,26 @@
                 <strong class="block text-pink-950">📅 Controle de Reposições</strong>
                 <span class="text-muted font-semibold">Créditos de aulas (+24h) e calendário visual.</span>
               </div>
+            </div>
+          </div>
+        `;
+      } else if (type === 'popenglish') {
+        kicker.textContent = 'Bônus Exclusivo para Alunos // Prévia';
+        title.textContent = '🍿 POP English — Séries & Filmes';
+        body.innerHTML = `
+          <p class="text-xs sm:text-sm text-muted font-semibold">
+            Ao se tornar aluno(a) da <strong>a couple teachers</strong>, você ganha acesso exclusivo à nossa plataforma <strong>POP English</strong> para treinar o ouvido com cenas reais:
+          </p>
+          <div class="rounded-2xl border-2 border-[#222222] bg-pinkSoft/50 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-bold bg-pinkDark text-white px-2.5 py-0.5 rounded-full">SCENE PRACTICE 🎬</span>
+              <span class="font-mono text-xs font-bold text-ink">Acesso liberado após matrícula</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border-2 border-[#222222] space-y-1.5 text-xs sm:text-sm">
+              <div class="font-display font-bold text-ink">✨ O que você encontra lá dentro:</div>
+              <div class="text-muted font-semibold">• Cenas curtas de séries e filmes famosas organizadas por nível;</div>
+              <div class="text-muted font-semibold">• Vocabulário e gírias reais explicadas na prática;</div>
+              <div class="text-muted font-semibold">• Desafios rápidos de escuta e compreensão para fazer no celular.</div>
             </div>
           </div>
         `;

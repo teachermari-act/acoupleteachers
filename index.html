@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -116,148 +116,263 @@
       transform: translateY(2px);
       box-shadow: 0 1px 0 #222222;
     }
+
+    /* Transição suave entre páginas (views) */
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-view {
+      animation: pageFadeIn 0.24s ease-out;
+    }
   </style>
 </head>
-<body class="min-h-screen pb-14 selection:bg-yellowBrand selection:text-ink">
+<body class="min-h-screen pb-14 selection:bg-yellowBrand selection:text-ink flex flex-col">
 
   <!-- TOAST DE FEEDBACK -->
   <div id="toast-box" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- NAVBAR FLUTUANTE COMPACTA                                            -->
+  <!-- BARRA DE NAVEGAÇÃO MULTI-PÁGINAS (ESTILO SITE COMPLETO)               -->
   <!-- ===================================================================== -->
-  <nav class="sticky top-0 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-b-2 border-[#222222]/15">
+  <header class="sticky top-0 z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-b-2 border-[#222222]">
     <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <a href="#topo" class="flex items-center gap-2 font-mono text-xs sm:text-sm font-bold text-tealBrand">
+      <!-- Marca clicável para voltar ao Início -->
+      <button type="button" onclick="navigateTo('inicio')"
+        class="flex items-center gap-2 font-mono text-xs sm:text-sm font-bold text-tealBrand hover:text-tealDark cursor-pointer">
         <span>a couple teachers ✦</span>
-      </a>
+      </button>
 
-      <div class="hidden md:flex items-center gap-5 text-xs font-extrabold text-muted">
-        <a href="#por-que" class="hover:text-tealBrand transition">Por que estudar</a>
-        <a href="#modalidades" class="hover:text-tealBrand transition">Modalidades</a>
-        <a href="#depoimentos" class="hover:text-tealBrand transition">Alunos</a>
-        <a href="#simulador" class="hover:text-tealBrand transition">Planos 2027</a>
-        <a href="#faq" class="hover:text-tealBrand transition">FAQ</a>
-      </div>
+      <!-- Menu Desktop (5 Páginas) -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="Navegação principal">
+        <button type="button" onclick="navigateTo('inicio')" data-nav="inicio"
+          class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 border-[#222222] bg-yellowBrand text-ink cursor-pointer transition">
+          🏠 Início
+        </button>
+        <button type="button" onclick="navigateTo('modalidades')" data-nav="modalidades"
+          class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 border-transparent text-muted hover:text-ink hover:bg-cream cursor-pointer transition">
+          📚 Modalidades &amp; Ferramentas
+        </button>
+        <button type="button" onclick="navigateTo('alunos')" data-nav="alunos"
+          class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 border-transparent text-muted hover:text-ink hover:bg-cream cursor-pointer transition">
+          💛 Quem Somos &amp; Alunos
+        </button>
+        <button type="button" onclick="navigateTo('planos')" data-nav="planos"
+          class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 border-transparent text-muted hover:text-ink hover:bg-cream cursor-pointer transition">
+          💳 Planos 2027
+        </button>
+        <button type="button" onclick="navigateTo('faq')" data-nav="faq"
+          class="nav-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 border-transparent text-muted hover:text-ink hover:bg-cream cursor-pointer transition">
+          ❓ Como Funciona &amp; FAQ
+        </button>
+      </nav>
 
-      <a href="https://wa.me/5551999329595?text=Oi%20Mari!%20Vi%20a%20proposta%202027%20da%20a%20couple%20teachers%20e%20gostaria%20de%20conversar!"
+      <!-- CTA WhatsApp -->
+      <a href="https://wa.me/5551999329595?text=Oi%20Mari!%20Vi%20o%20site%20da%20a%20couple%20teachers%20e%20gostaria%20de%20agendar%20minha%20conversa%20inicial%20gratuita!"
          target="_blank" rel="noopener noreferrer"
-         class="px-3.5 py-1.5 rounded-xl bg-tealBrand hover:bg-tealDark text-white font-display font-bold text-xs btn-pop flex items-center gap-1.5">
+         class="px-3.5 py-1.5 rounded-xl bg-tealBrand hover:bg-tealDark text-white font-display font-bold text-xs btn-pop flex items-center gap-1.5 shrink-0">
         <i class="fa-brands fa-whatsapp text-sm"></i>
-        <span>Falar no WhatsApp</span>
+        <span>Conversa Gratuita</span>
       </a>
     </div>
-  </nav>
 
-  <!-- ===================================================================== -->
-  <!-- HERO / CAPA COM LOGOTIPO OFICIAL LIMPO                                -->
-  <!-- ===================================================================== -->
-  <header id="topo" class="max-w-5xl mx-auto px-4 pt-8 pb-6">
-    <div class="zine-card p-6 sm:p-8 bg-white">
-      <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
-        <!-- Logotipo Adesivo Oficial Limpo -->
-        <div class="shrink-0">
-          <img src="https://i.imgur.com/bGKYMoH.png"
-               onerror="this.src='https://placehold.co/150x170/f7f4ec/0d9488?text=a+couple+teachers'"
-               alt="a couple teachers logo oficial"
-               class="w-28 sm:w-36 h-auto object-contain mx-auto" />
-        </div>
-
-        <!-- Texto Principal -->
-        <div class="flex-1 text-center md:text-left space-y-3">
-          <div class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2">
-            <span class="font-mono text-xs font-bold bg-tealSoft text-tealDark border border-[#222222] px-3 py-0.5 rounded-full">
-              PROPOSTA COMERCIAL 2027
-            </span>
-            <span class="font-mono text-xs font-bold bg-pinkSoft text-pinkDark border border-[#222222] px-3 py-0.5 rounded-full">
-              100% Online e Ao Vivo
-            </span>
-          </div>
-
-          <h1 class="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-ink leading-[1.32] tracking-tight">
-            Aprenda inglês de forma leve, acolhedora e <span class="bg-yellowBrand px-2 py-0 rounded-lg border border-amber-300/80 inline-block leading-[1.12]">feita pra você!</span>
-          </h1>
-
-          <p class="text-sm sm:text-base text-muted font-semibold leading-relaxed max-w-2xl">
-            Aulas particulares e em pequenos grupos pelo <strong>Google Meet</strong> com os professores <strong>Mari e Luís</strong> — focadas na comunicação real desde o primeiro encontro, sem compra de livro didático.
-          </p>
-
-          <!-- Botões de Ação no Hero -->
-          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
-            <a href="#simulador"
-               class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-tealBrand hover:bg-tealDark text-white font-display font-bold text-sm sm:text-base btn-pop flex items-center justify-center gap-2">
-              <span>Simular meu Plano 2027</span>
-              <i class="fa-solid fa-arrow-down"></i>
-            </a>
-            <a href="https://wa.me/5551999329595?text=Oi%20Mari!%20Quero%20agendar%20minha%20conversa%20inicial%20gratuita%20para%202027!"
-               target="_blank" rel="noopener noreferrer"
-               class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-yellowBrand hover:bg-amber-200 text-ink font-display font-bold text-sm sm:text-base btn-pop flex items-center justify-center gap-2">
-              <i class="fa-regular fa-calendar-check"></i>
-              <span>Agendar Conversa Gratuita</span>
-            </a>
-          </div>
-        </div>
-      </div>
+    <!-- Menu Mobile (Abas horizontais fáceis de tocar) -->
+    <div class="md:hidden border-t border-dashed border-slate-300 bg-cream/90 px-3 py-2 flex items-center gap-1.5 overflow-x-auto" style="scrollbar-width: none;">
+      <button type="button" onclick="navigateTo('inicio')" data-nav="inicio"
+        class="nav-pill shrink-0 px-3 py-1 rounded-lg text-xs font-extrabold border-2 border-[#222222] bg-yellowBrand text-ink cursor-pointer">
+        🏠 Início
+      </button>
+      <button type="button" onclick="navigateTo('modalidades')" data-nav="modalidades"
+        class="nav-pill shrink-0 px-3 py-1 rounded-lg text-xs font-extrabold border-2 border-transparent bg-white text-muted cursor-pointer">
+        📚 Modalidades
+      </button>
+      <button type="button" onclick="navigateTo('alunos')" data-nav="alunos"
+        class="nav-pill shrink-0 px-3 py-1 rounded-lg text-xs font-extrabold border-2 border-transparent bg-white text-muted cursor-pointer">
+        💛 Alunos
+      </button>
+      <button type="button" onclick="navigateTo('planos')" data-nav="planos"
+        class="nav-pill shrink-0 px-3 py-1 rounded-lg text-xs font-extrabold border-2 border-transparent bg-white text-muted cursor-pointer">
+        💳 Planos 2027
+      </button>
+      <button type="button" onclick="navigateTo('faq')" data-nav="faq"
+        class="nav-pill shrink-0 px-3 py-1 rounded-lg text-xs font-extrabold border-2 border-transparent bg-white text-muted cursor-pointer">
+        ❓ FAQ
+      </button>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 space-y-10">
+  <main class="max-w-5xl w-full mx-auto px-4 pt-7 flex-1">
 
     <!-- =================================================================== -->
-    <!-- SEÇÃO 01: POR QUE ESTUDAR COM A GENTE?                              -->
+    <!-- PÁGINA 1: INÍCIO (HERO + "QUAL É O SEU OBJETIVO?" + PILARES)         -->
     <!-- =================================================================== -->
-    <section id="por-que" class="scroll-mt-20">
-      <div class="zine-card p-6 sm:p-8 pt-8">
+    <div id="view-inicio" class="page-view space-y-8">
+      <!-- Hero com Logotipo Adesivo Limpo -->
+      <section class="zine-card p-6 sm:p-8 bg-white">
+        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8">
+          <div class="shrink-0">
+            <img src="https://i.imgur.com/bGKYMoH.png"
+                 onerror="this.src='https://placehold.co/150x170/f7f4ec/0d9488?text=a+couple+teachers'"
+                 alt="a couple teachers logo oficial"
+                 class="w-28 sm:w-36 h-auto object-contain mx-auto" />
+          </div>
+
+          <div class="flex-1 text-center md:text-left space-y-3">
+            <div class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2">
+              <span class="font-mono text-xs font-bold bg-tealSoft text-tealDark border border-[#222222] px-3 py-0.5 rounded-full">
+                ESCOLA DE INGLÊS ONLINE • 2027
+              </span>
+              <span class="font-mono text-xs font-bold bg-pinkSoft text-pinkDark border border-[#222222] px-3 py-0.5 rounded-full">
+                100% Ao Vivo no Google Meet
+              </span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-ink leading-[1.32] tracking-tight">
+              Aprenda inglês de forma leve, acolhedora e <span class="bg-yellowBrand px-2 py-0 rounded-lg border border-amber-300/80 inline-block leading-[1.12]">feita pra você!</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-muted font-semibold leading-relaxed max-w-2xl">
+              Não vendemos curso engessado de prateleira. A gente entende o seu momento, adapta as aulas aos seus interesses e constrói sua fluência com a <strong>Mari e o Luís</strong> — sem compra de livro didático.
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
+              <button type="button" onclick="navigateTo('planos')"
+                class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-tealBrand hover:bg-tealDark text-white font-display font-bold text-sm sm:text-base btn-pop flex items-center justify-center gap-2 cursor-pointer">
+                <span>Simular meu Plano 2027</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <a href="https://wa.me/5551999329595?text=Oi%20Mari!%20Quero%20agendar%20minha%20conversa%20inicial%20gratuita%20para%20conhecer%20meu%20n%C3%ADvel!"
+                 target="_blank" rel="noopener noreferrer"
+                 class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-yellowBrand hover:bg-amber-200 text-ink font-display font-bold text-sm sm:text-base btn-pop flex items-center justify-center gap-2">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span>Agendar Conversa Gratuita</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELETOR INTERATIVO ESTILO QUEENS: "QUAL É O SEU OBJETIVO?" -->
+      <section class="zine-card p-6 sm:p-8 pt-8 bg-[#FFFDF9]">
+        <div class="washi-tape tape-pink"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
+          <div>
+            <span class="font-mono text-xs font-bold text-pinkDark uppercase">Comece por aqui ✦</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+              Qual é o seu objetivo com o inglês?
+            </h2>
+          </div>
+          <span class="font-mono text-xs font-bold bg-pinkSoft text-pinkDark border-2 border-[#222222] px-3 py-1 rounded-full">
+            Escolha 1 opção →
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <button type="button" onclick="chooseGoal('conversacao', 'Parar de travar na hora de falar')"
+            class="text-left p-4 rounded-2xl bg-white hover:bg-tealSoft/50 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex items-start justify-between gap-3">
+            <div>
+              <span class="font-mono text-[11px] font-bold text-tealDark block mb-0.5">01 • DESTRAVAR A FALA</span>
+              <strong class="font-display text-base font-bold text-ink">Parar de travar e conversar com segurança</strong>
+            </div>
+            <i class="fa-solid fa-arrow-right text-tealBrand mt-1"></i>
+          </button>
+
+          <button type="button" onclick="chooseGoal('viagens', 'Inglês para viagens internacionais')"
+            class="text-left p-4 rounded-2xl bg-white hover:bg-royalSoft/50 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex items-start justify-between gap-3">
+            <div>
+              <span class="font-mono text-[11px] font-bold text-royalBrand block mb-0.5">02 • PELO MUNDO</span>
+              <strong class="font-display text-base font-bold text-ink">Viajar sem depender de tradutor no celular</strong>
+            </div>
+            <i class="fa-solid fa-arrow-right text-royalBrand mt-1"></i>
+          </button>
+
+          <button type="button" onclick="chooseGoal('negocios', 'Trabalho, entrevistas e reuniões')"
+            class="text-left p-4 rounded-2xl bg-white hover:bg-yellowSoft border-2 border-[#222222] transition cursor-pointer zine-card-lift flex items-start justify-between gap-3">
+            <div>
+              <span class="font-mono text-[11px] font-bold text-amber-800 block mb-0.5">03 • CARREIRA</span>
+              <strong class="font-display text-base font-bold text-ink">Entrevistas, reuniões e oportunidades fora</strong>
+            </div>
+            <i class="fa-solid fa-arrow-right text-amber-700 mt-1"></i>
+          </button>
+
+          <button type="button" onclick="chooseGoal('geral', 'Inglês para a vida (do zero ao avançado)')"
+            class="text-left p-4 rounded-2xl bg-white hover:bg-tealSoft/50 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex items-start justify-between gap-3">
+            <div>
+              <span class="font-mono text-[11px] font-bold text-tealDark block mb-0.5">04 • PASSO A PASSO</span>
+              <strong class="font-display text-base font-bold text-ink">Aprender inglês para a vida, no meu ritmo</strong>
+            </div>
+            <i class="fa-solid fa-arrow-right text-tealBrand mt-1"></i>
+          </button>
+
+          <button type="button" onclick="chooseGoal('kids', 'Meu filho(a) aprender de forma leve')"
+            class="text-left p-4 rounded-2xl bg-white hover:bg-pinkSoft/50 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex items-start justify-between gap-3">
+            <div>
+              <span class="font-mono text-[11px] font-bold text-pinkDark block mb-0.5">05 • KIDS &amp; ESCOLA</span>
+              <strong class="font-display text-base font-bold text-ink">Meu filho(a) aprender brincando ou ir bem na escola</strong>
+            </div>
+            <i class="fa-solid fa-arrow-right text-pinkDark mt-1"></i>
+          </button>
+
+          <a href="https://wa.me/5551999329595?text=Oi%20Mari!%20Tenho%20um%20objetivo%20espec%C3%ADfico%20com%20o%20ingl%C3%AAs%20e%20queria%20te%20contar!"
+             target="_blank" rel="noopener noreferrer"
+             class="text-left p-4 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/80 border-2 border-[#222222] transition zine-card-lift flex items-start justify-between gap-3">
+            <div>
+              <span class="font-mono text-[11px] font-bold text-amber-900 block mb-0.5">06 • SOB MEDIDA</span>
+              <strong class="font-display text-base font-bold text-ink">É outro objetivo! Quero contar no WhatsApp</strong>
+            </div>
+            <i class="fa-brands fa-whatsapp text-tealDark text-lg mt-0.5"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- POR QUE ESTUDAR COM A GENTE (4 PILARES + PORTAL DO ALUNO CLICÁVEL) -->
+      <section class="zine-card p-6 sm:p-8 pt-8">
         <div class="washi-tape tape-teal"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
-            01. Por que estudar com a gente?
+            Por que estudar com a gente?
           </h2>
           <span class="font-mono text-xs font-bold bg-tealSoft text-tealDark border-2 border-[#222222] px-3 py-1 rounded-full">
-            Metodologia
+            Nossa Metodologia
           </span>
         </div>
 
-        <p class="text-sm sm:text-base text-muted font-semibold leading-relaxed mb-5">
-          Nossas aulas são dinâmicas e focadas no que realmente importa: <strong>a comunicação da vida real!</strong> Desde a primeira aula você já começa a falar e entender frases úteis — sem medo de errar e sem ficar preso apenas a regras gramaticais.
-        </p>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-[#F0FDFA] zine-card-lift">
-            <div class="text-2xl mb-2">💻</div>
+          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-[#F0FDFA]">
+            <div class="text-2xl mb-1.5">💻</div>
             <h3 class="font-display text-lg font-bold text-ink mb-1">100% Online e Ao Vivo</h3>
             <p class="text-sm text-muted font-semibold leading-relaxed">
               Encontros ao vivo pelo <strong>Google Meet</strong> com os professores Mari e Luís, adaptados ao seu ritmo e objetivos.
             </p>
           </div>
 
-          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-yellowSoft zine-card-lift">
-            <div class="text-2xl mb-2">🗣️</div>
+          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-yellowSoft">
+            <div class="text-2xl mb-1.5">🗣️</div>
             <h3 class="font-display text-lg font-bold text-ink mb-1">Protagonista desde a 1ª Aula</h3>
             <p class="text-sm text-muted font-semibold leading-relaxed">
               Abordagem comunicativa (<em>ESA: Engage, Study, Activate</em>) com músicas, vídeos e temas atuais do seu interesse.
             </p>
           </div>
 
-          <!-- Card Portal do Aluno com botão clicável bem aqui no topo -->
-          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-[#FDF2F8] zine-card-lift flex flex-col justify-between gap-2.5">
+          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-[#FDF2F8] flex flex-col justify-between gap-3">
             <div>
-              <div class="text-2xl mb-2">📱</div>
+              <div class="text-2xl mb-1.5">📱</div>
               <h3 class="font-display text-lg font-bold text-ink mb-1">Portal do Aluno Exclusivo</h3>
               <p class="text-sm text-muted font-semibold leading-relaxed">
                 Todas as aulas, anotações e links organizados em um só lugar — <strong>zero custo com compra de livro didático</strong>.
               </p>
             </div>
             <button type="button" onclick="openDemoModal('portal')"
-              class="w-fit px-3 py-1.5 rounded-xl bg-white hover:bg-pinkSoft border border-[#222222] font-mono text-xs font-bold text-pinkDark inline-flex items-center gap-1.5 cursor-pointer transition">
+              class="w-fit px-3.5 py-1.5 rounded-xl bg-white hover:bg-pinkSoft border-2 border-[#222222] font-mono text-xs font-bold text-pinkDark inline-flex items-center gap-1.5 cursor-pointer transition">
               <span>Ver exemplo do Portal por dentro</span>
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </button>
           </div>
 
-          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-[#EFF6FF] zine-card-lift">
-            <div class="text-2xl mb-2">💛</div>
+          <div class="p-5 rounded-2xl border-2 border-[#222222] bg-[#EFF6FF]">
+            <div class="text-2xl mb-1.5">💛</div>
             <h3 class="font-display text-lg font-bold text-ink mb-1">Autonomia, Respeito e Apoio</h3>
             <p class="text-sm text-muted font-semibold leading-relaxed">
               Respeitamos o seu tempo e os seus limites para que aprender inglês seja uma experiência leve, acolhedora e prazerosa.
@@ -265,167 +380,298 @@
           </div>
         </div>
 
-        <!-- Passo a Passo: Como funciona começar -->
-        <div class="mt-6 pt-5 border-t-2 border-dashed border-slate-300">
-          <span class="font-mono text-xs font-bold text-tealDark uppercase block mb-3">✦ Como funciona para começar (3 passos simples):</span>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
-            <div class="p-3.5 rounded-xl bg-cream border border-[#222222]/30 font-semibold text-ink">
-              <strong class="font-display text-tealDark block mb-0.5">1. Conversa Inicial Gratuita</strong>
-              Bate-papo rápido online para conhecer seu nível, rotina e objetivos sem compromisso.
-            </div>
-            <div class="p-3.5 rounded-xl bg-cream border border-[#222222]/30 font-semibold text-ink">
-              <strong class="font-display text-royalBrand block mb-0.5">2. Plano &amp; Horário Sob Medida</strong>
-              Escolhemos juntos a melhor frequência (1h, 1,5h ou 2h/sem) e reservamos seu horário fixo.
-            </div>
-            <div class="p-3.5 rounded-xl bg-cream border border-[#222222]/30 font-semibold text-ink">
-              <strong class="font-display text-pinkDark block mb-0.5">3. 1ª Aula + Portal Liberado</strong>
-              Você recebe acesso ao seu caderno digital e já sai falando desde o primeiro encontro!
-            </div>
+        <!-- Atalhos para explorar as outras páginas -->
+        <div class="mt-6 pt-5 border-t-2 border-dashed border-slate-300 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-bold text-muted">Quer explorar mais? Navegue pelas páginas do nosso site:</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="navigateTo('modalidades')" class="px-4 py-2 rounded-xl bg-cream hover:bg-creamDark border-2 border-[#222222] font-display font-bold text-xs text-ink cursor-pointer">
+              📚 Ver Modalidades &amp; Ferramentas →
+            </button>
+            <button type="button" onclick="navigateTo('alunos')" class="px-4 py-2 rounded-xl bg-cream hover:bg-creamDark border-2 border-[#222222] font-display font-bold text-xs text-ink cursor-pointer">
+              💛 Ler Depoimentos Reais →
+            </button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- =================================================================== -->
-    <!-- SEÇÃO 02: MODALIDADES E DIFERENCIAIS (COM SIMULAÇÃO DO FLUI!)        -->
+    <!-- PÁGINA 2: MODALIDADES & FERRAMENTAS (GRADE UNIFORME + PRÉVIAS)      -->
     <!-- =================================================================== -->
-    <section id="modalidades" class="scroll-mt-20">
-      <div class="zine-card p-6 sm:p-8 pt-8">
+    <div id="view-modalidades" class="page-view hidden space-y-8">
+      <!-- Banner de Objetivo Selecionado (aparece quando o visitante clica num objetivo na Home) -->
+      <div id="selected-goal-banner" class="hidden p-4 rounded-2xl bg-yellowSoft border-2 border-[#222222] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+          <span class="text-xl">🎯</span>
+          <div>
+            <span class="font-mono text-[11px] font-bold text-amber-900 uppercase block">Seu objetivo escolhido:</span>
+            <strong id="selected-goal-text" class="font-display text-base text-ink">Parar de travar na hora de falar</strong>
+          </div>
+        </div>
+        <a id="selected-goal-wa" href="https://wa.me/5551999329595" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-xl bg-tealBrand text-white font-display font-bold text-xs btn-pop">
+          Agendar conversa sobre esse objetivo →
+        </a>
+      </div>
+
+      <!-- Bloco A: 6 Trilhas de Aprendizado (Grade 3x2 perfeitamente proporcional) -->
+      <section class="zine-card p-6 sm:p-8 pt-8">
         <div class="washi-tape tape-pink"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
-            02. Modalidades e Diferenciais
-          </h2>
+          <div>
+            <span class="font-mono text-xs font-bold text-pinkDark uppercase">Trilhas Personalizadas</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+              Modalidades de Aula
+            </h2>
+          </div>
           <span class="font-mono text-xs font-bold bg-pinkSoft text-pinkDark border-2 border-[#222222] px-3 py-1 rounded-full">
-            Cursos &amp; Ferramentas
+            Do Iniciante ao Avançado
           </span>
         </div>
 
-        <p class="text-sm sm:text-base text-muted font-semibold leading-relaxed mb-5">
-          Antes de começarmos, fazemos uma conversa inicial gratuita para entender seus propósitos e escolher juntos o melhor caminho:
-        </p>
-
-        <!-- 6 Modalidades -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-6">
-          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
-            <h3 class="font-display text-base font-bold text-ink mb-1">🌍 Inglês Geral</h3>
-            <p class="text-xs sm:text-sm text-muted font-semibold">Fala, escuta, leitura e escrita em equilíbrio para o dia a dia.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div id="goal-card-geral" class="goal-card p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] flex flex-col justify-between gap-2 transition">
+            <div>
+              <div class="text-2xl mb-1.5">🌍</div>
+              <h3 class="font-display text-lg font-bold text-ink mb-1">Inglês Geral</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold leading-relaxed">
+                Fala, escuta, leitura e escrita em equilíbrio para você evoluir com segurança no dia a dia.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-tealDark pt-1">A1 ao C1 • Ritmo próprio</span>
           </div>
 
-          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
-            <h3 class="font-display text-base font-bold text-ink mb-1">✈️ Inglês para Viagens</h3>
-            <p class="text-xs sm:text-sm text-muted font-semibold">Aeroporto, hotel, restaurantes, compras e situações reais.</p>
+          <div id="goal-card-viagens" class="goal-card p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] flex flex-col justify-between gap-2 transition">
+            <div>
+              <div class="text-2xl mb-1.5">✈️</div>
+              <h3 class="font-display text-lg font-bold text-ink mb-1">Inglês para Viagens</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold leading-relaxed">
+                Aeroporto, imigração, hotel, restaurantes, compras e imprevistos reais na prática.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-royalBrand pt-1">Situações reais • Vocabulário prático</span>
           </div>
 
-          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
-            <h3 class="font-display text-base font-bold text-ink mb-1">💼 Inglês para Negócios</h3>
-            <p class="text-xs sm:text-sm text-muted font-semibold">Reuniões, entrevistas, apresentações e rotina corporativa.</p>
+          <div id="goal-card-negocios" class="goal-card p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] flex flex-col justify-between gap-2 transition">
+            <div>
+              <div class="text-2xl mb-1.5">💼</div>
+              <h3 class="font-display text-lg font-bold text-ink mb-1">Inglês para Negócios</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold leading-relaxed">
+                Preparação para entrevistas, reuniões internacionais, apresentações e rotina corporativa.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-amber-800 pt-1">Carreira &amp; Trabalho</span>
           </div>
 
-          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
-            <h3 class="font-display text-base font-bold text-ink mb-1">💬 Conversação</h3>
-            <p class="text-xs sm:text-sm text-muted font-semibold">Prática guiada para destravar a fala e ganhar fluência.</p>
+          <div id="goal-card-conversacao" class="goal-card p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] flex flex-col justify-between gap-2 transition">
+            <div>
+              <div class="text-2xl mb-1.5">💬</div>
+              <h3 class="font-display text-lg font-bold text-ink mb-1">Conversação</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold leading-relaxed">
+                Prática guiada com vídeos, artigos e debates atuais para destravar a fala sem medo de errar.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-tealDark pt-1">Fluência &amp; Confiança</span>
           </div>
 
-          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
-            <h3 class="font-display text-base font-bold text-ink mb-1">🎒 Reforço Escolar</h3>
-            <p class="text-xs sm:text-sm text-muted font-semibold">Apoio personalizado para provas e conteúdos da escola.</p>
+          <div id="goal-card-reforco" class="goal-card p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] flex flex-col justify-between gap-2 transition">
+            <div>
+              <div class="text-2xl mb-1.5">🎒</div>
+              <h3 class="font-display text-lg font-bold text-ink mb-1">Reforço Escolar</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold leading-relaxed">
+                Apoio personalizado para provas, trabalhos e conteúdos da escola com didática leve.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-pinkDark pt-1">Apoio individualizado</span>
           </div>
 
-          <div class="p-4 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] shadow-[0_3px_0_rgba(34,34,34,0.12)]">
-            <h3 class="font-display text-base font-bold text-ink mb-1">🧸 Kids (+7 anos)</h3>
-            <p class="text-xs sm:text-sm text-muted font-semibold">Aulas lúdicas, visuais e interativas no ritmo da criança.</p>
-          </div>
-        </div>
-
-        <!-- 5 Ferramentas Clicáveis (largura completa, bem espaçadas!) -->
-        <div class="pt-4 border-t-2 border-dashed border-slate-300">
-          <span class="block font-mono text-xs font-bold text-amber-800 uppercase mb-3">✦ Clique nos cartões abaixo para testar e ver exemplos reais:</span>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            <button type="button" onclick="openDemoModal('popenglish')"
-              class="text-left p-4 rounded-2xl bg-pinkSoft/75 hover:bg-pinkSoft border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <strong class="font-display text-base font-bold text-ink">🍿 POP English</strong>
-                  <span class="font-mono text-[10px] font-bold bg-pinkDark text-white px-2 py-0.5 rounded-full">Exclusivo Alunos</span>
-                </div>
-                <span class="text-xs sm:text-sm text-muted font-semibold">Plataforma exclusiva para alunos praticarem inglês com trechos de séries e filmes!</span>
-              </div>
-              <span class="font-mono text-xs font-bold text-pinkDark inline-flex items-center gap-1 pt-1">
-                <span>Ver como funciona por dentro</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </span>
-            </button>
-
-            <button type="button" onclick="openDemoModal('notebook')"
-              class="text-left p-4 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
-              <div>
-                <strong class="block font-display text-base font-bold text-ink mb-1">📔 Caderno Digital &amp; Feedback</strong>
-                <span class="text-xs sm:text-sm text-muted font-semibold">Vocabulário novo, pronúncia e gramática anotados em cada aula.</span>
-              </div>
-              <span class="font-mono text-xs font-bold text-tealDark inline-flex items-center gap-1 pt-1">
-                <span>Ver exemplo por dentro</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </span>
-            </button>
-
-            <button type="button" onclick="openDemoModal('planner')"
-              class="text-left p-4 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
-              <div>
-                <strong class="block font-display text-base font-bold text-ink mb-1">🗓️ Weekly Study Planner</strong>
-                <span class="text-xs sm:text-sm text-muted font-semibold">Plano semanal personalizado para encaixar o inglês na rotina.</span>
-              </div>
-              <span class="font-mono text-xs font-bold text-royalBrand inline-flex items-center gap-1 pt-1">
-                <span>Ver exemplo por dentro</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </span>
-            </button>
-
-            <button type="button" onclick="openDemoModal('flui')"
-              class="text-left p-4 rounded-2xl bg-fluiSoft/80 hover:bg-fluiSoft border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <strong class="font-display text-base font-bold text-ink">🌿 Plataforma Flui Homeworks</strong>
-                  <span class="font-mono text-[10px] font-bold bg-fluiOlive text-white px-2 py-0.5 rounded-full">App de Prática</span>
-                </div>
-                <span class="text-xs sm:text-sm text-muted font-semibold">Exercícios interativos de escuta, vocabulário, formação de frases e pronúncia no celular.</span>
-              </div>
-              <span class="font-mono text-xs font-bold text-fluiOlive inline-flex items-center gap-1 pt-1">
-                <span>Experimentar simulação do Flui</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </span>
-            </button>
-
-            <button type="button" onclick="openDemoModal('games')"
-              class="sm:col-span-2 p-4 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-2 text-left">
-              <div>
-                <strong class="block font-display text-base font-bold text-ink mb-1">🎮 Aulas Gamificadas</strong>
-                <span class="text-xs sm:text-sm text-muted font-semibold">Dinâmicas e jogos de plataformas internacionais (<em>ESL Brains, Kahoot, Wordwall, Baamboozle</em>) para fixar o conteúdo de forma leve.</span>
-              </div>
-              <span class="font-mono text-xs font-bold text-pinkDark inline-flex items-center gap-1 pt-1">
-                <span>Testar mini-quiz (Nível A1)</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </span>
-            </button>
+          <div id="goal-card-kids" class="goal-card p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] flex flex-col justify-between gap-2 transition">
+            <div>
+              <div class="text-2xl mb-1.5">🧸</div>
+              <h3 class="font-display text-lg font-bold text-ink mb-1">Kids (+7 anos)</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold leading-relaxed">
+                Aulas lúdicas, visuais e interativas que respeitam a concentração e o ritmo da criança.
+              </p>
+            </div>
+            <span class="font-mono text-[11px] font-bold text-pinkDark pt-1">A partir de 7 anos</span>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- Bloco B: Ecossistema do Aluno (6 cards proporcionais em grade 3x2!) -->
+      <section class="zine-card p-6 sm:p-8 pt-8">
+        <div class="washi-tape tape-yellow"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
+          <div>
+            <span class="font-mono text-xs font-bold text-amber-800 uppercase">Experimente por dentro ✦</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+              Ferramentas &amp; Plataformas do Aluno
+            </h2>
+          </div>
+          <span class="font-mono text-xs font-bold bg-yellowSoft text-amber-900 border-2 border-[#222222] px-3 py-1 rounded-full">
+            Clique nos cartões para testar
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Card 1: Portal do Aluno -->
+          <button type="button" onclick="openDemoModal('portal')"
+            class="text-left p-5 rounded-2xl bg-[#F0FDFA] hover:bg-tealSoft/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-2xl">📱</span>
+                <span class="font-mono text-[10px] font-bold bg-tealBrand text-white px-2.5 py-0.5 rounded-full">Incluso</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-ink mb-1">Portal do Aluno Exclusivo</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold">Acompanhe progresso, links do Meet, homeworks e reposições em um só lugar.</p>
+            </div>
+            <span class="font-mono text-xs font-bold text-tealDark inline-flex items-center gap-1">
+              <span>Ver exemplo por dentro</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </button>
+
+          <!-- Card 2: POP English -->
+          <button type="button" onclick="openDemoModal('popenglish')"
+            class="text-left p-5 rounded-2xl bg-pinkSoft/70 hover:bg-pinkSoft border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-2xl">🍿</span>
+                <span class="font-mono text-[10px] font-bold bg-pinkDark text-white px-2.5 py-0.5 rounded-full">Bônus Alunos</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-ink mb-1">POP English (Séries &amp; Filmes)</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold">Plataforma exclusiva para alunos praticarem inglês com cenas de séries e filmes.</p>
+            </div>
+            <span class="font-mono text-xs font-bold text-pinkDark inline-flex items-center gap-1">
+              <span>Ver como funciona</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </button>
+
+          <!-- Card 3: Caderno Digital -->
+          <button type="button" onclick="openDemoModal('notebook')"
+            class="text-left p-5 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-2xl">📔</span>
+                <span class="font-mono text-[10px] font-bold bg-white text-ink border border-[#222222] px-2.5 py-0.5 rounded-full">Incluso</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-ink mb-1">Caderno Digital &amp; Feedback</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold">Vocabulário novo, pronúncia e gramática anotados em cada encontro.</p>
+            </div>
+            <span class="font-mono text-xs font-bold text-amber-900 inline-flex items-center gap-1">
+              <span>Ver exemplo por dentro</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </button>
+
+          <!-- Card 4: Weekly Study Planner -->
+          <button type="button" onclick="openDemoModal('planner')"
+            class="text-left p-5 rounded-2xl bg-[#EFF6FF] hover:bg-royalSoft/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-2xl">🗓️</span>
+                <span class="font-mono text-[10px] font-bold bg-royalBrand text-white px-2.5 py-0.5 rounded-full">Incluso</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-ink mb-1">Weekly Study Planner</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold">Plano semanal leve para encaixar 15 minutinhos de inglês na sua rotina.</p>
+            </div>
+            <span class="font-mono text-xs font-bold text-royalBrand inline-flex items-center gap-1">
+              <span>Ver exemplo por dentro</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </button>
+
+          <!-- Card 5: Flui Homeworks -->
+          <button type="button" onclick="openDemoModal('flui')"
+            class="text-left p-5 rounded-2xl bg-fluiSoft/80 hover:bg-fluiSoft border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-2xl">🌿</span>
+                <span class="font-mono text-[10px] font-bold bg-fluiOlive text-white px-2.5 py-0.5 rounded-full">App de Prática</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-ink mb-1">Flui Homeworks</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold">Exercícios interativos de escuta, vocabulário e formação de frases no celular.</p>
+            </div>
+            <span class="font-mono text-xs font-bold text-fluiOlive inline-flex items-center gap-1">
+              <span>Testar simulação do Flui</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </button>
+
+          <!-- Card 6: Aulas Gamificadas -->
+          <button type="button" onclick="openDemoModal('games')"
+            class="text-left p-5 rounded-2xl bg-yellowSoft hover:bg-yellowBrand/70 border-2 border-[#222222] transition cursor-pointer zine-card-lift flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-2xl">🎮</span>
+                <span class="font-mono text-[10px] font-bold bg-white text-ink border border-[#222222] px-2.5 py-0.5 rounded-full">Dinâmico</span>
+              </div>
+              <h3 class="font-display text-base font-bold text-ink mb-1">Aulas Gamificadas</h3>
+              <p class="text-xs sm:text-sm text-muted font-semibold">Jogos e atividades interativas (<em>ESL Brains, Kahoot, Wordwall, Baamboozle</em>).</p>
+            </div>
+            <span class="font-mono text-xs font-bold text-pinkDark inline-flex items-center gap-1">
+              <span>Testar mini-quiz (Nível A1)</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </span>
+          </button>
+        </div>
+
+        <div class="mt-6 pt-5 border-t-2 border-dashed border-slate-300 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-bold text-muted">Gostou das ferramentas? Veja os valores e monte seu plano:</span>
+          <button type="button" onclick="navigateTo('planos')"
+            class="px-5 py-2.5 rounded-2xl bg-tealBrand hover:bg-tealDark text-white font-display font-bold text-xs sm:text-sm btn-pop cursor-pointer">
+            💳 Ir para Planos 2027 →
+          </button>
+        </div>
+      </section>
+    </div>
 
     <!-- =================================================================== -->
-    <!-- SEÇÃO 03: DEPOIMENTOS EM CARROSSEL ARRASTÁVEL                       -->
+    <!-- PÁGINA 3: QUEM SOMOS & ALUNOS (HISTÓRIA + CARROSSEL DE DEPOIMENTOS) -->
     <!-- =================================================================== -->
-    <section id="depoimentos" class="scroll-mt-20">
-      <div class="zine-card p-6 sm:p-8 pt-8">
+    <div id="view-alunos" class="page-view hidden space-y-8">
+      <!-- Quem Somos (Mari & Luís) -->
+      <section class="zine-card p-6 sm:p-8 pt-8 bg-white">
+        <div class="washi-tape tape-teal"></div>
+        <div class="flex flex-col md:flex-row items-center gap-6">
+          <img src="https://i.imgur.com/bGKYMoH.png"
+               onerror="this.src='https://placehold.co/130x150/f7f4ec/0d9488?text=Mari+%26+Luis'"
+               alt="Mari e Luís — a couple teachers"
+               class="w-24 sm:w-28 h-auto object-contain shrink-0" />
+          <div class="space-y-2.5 text-center md:text-left">
+            <span class="font-mono text-xs font-bold bg-tealSoft text-tealDark border border-[#222222] px-3 py-0.5 rounded-full">
+              QUEM SOMOS ✦
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+              Dois professores apaixonados por ensinar inglês de verdade
+            </h2>
+            <p class="text-sm sm:text-base text-muted font-semibold leading-relaxed">
+              Somos a <strong>Mari e o Luís</strong>! Criamos a <strong>a couple teachers</strong> com uma missão simples: tirar o peso, a vergonha e a decoreba das aulas de inglês. Cada aula é planejada artesanalmente em cima dos seus interesses, músicas, séries e objetivos reais.
+            </p>
+            <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+              <a href="https://instagram.com/acoupleteachers" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2 rounded-xl bg-pinkSoft hover:bg-pink-200 text-pinkDark font-display font-bold text-xs border-2 border-[#222222] inline-flex items-center gap-1.5">
+                <i class="fa-brands fa-instagram text-sm"></i>
+                <span>Conhecer @acoupleteachers no Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Carrossel Horizontal Arrastável de Depoimentos -->
+      <section class="zine-card p-6 sm:p-8 pt-8">
         <div class="washi-tape tape-yellow"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b-2 border-dashed border-slate-300">
           <div>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
-              03. O que dizem nossos alunos
+              O que dizem nossos alunos 💛
             </h2>
-            <p class="text-xs text-muted font-semibold mt-0.5">Arraste para o lado ou use as setas para ler os depoimentos 💛</p>
+            <p class="text-xs text-muted font-semibold mt-0.5">Arraste para o lado ou use as setas para ler todas as histórias</p>
           </div>
 
           <div class="flex items-center gap-2">
@@ -440,10 +686,9 @@
           </div>
         </div>
 
-        <!-- Trilha Horizontal Arrastável -->
         <div id="testimonials-track" class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 scroll-smooth" style="scrollbar-width: thin;">
           <!-- Ana Terra -->
-          <article class="snap-start shrink-0 w-[85%] sm:w-[360px] p-5 rounded-2xl bg-yellowSoft/75 border-2 border-[#222222] border-l-[6px] border-l-amber-400 flex flex-col justify-between gap-3">
+          <article class="snap-start shrink-0 w-[86%] sm:w-[365px] p-5 rounded-2xl bg-yellowSoft/75 border-2 border-[#222222] border-l-[6px] border-l-amber-400 flex flex-col justify-between gap-3">
             <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
               “Antes de começar, eu me sentia uma completa ignorante em inglês. Hoje, já não me sinto assim. O que eu mais gosto nas aulas é a magia e a conexão entre aluna e professora. A gente ri, brinca com o aprendizado e a aula fica linda e leve. Saí da pura ignorância para uma pessoa que já tem uma certa noção — e ainda quero mais, mais e mais! 💛”
             </p>
@@ -451,7 +696,7 @@
           </article>
 
           <!-- Nadielen -->
-          <article class="snap-start shrink-0 w-[85%] sm:w-[360px] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-pinkBrand flex flex-col justify-between gap-3">
+          <article class="snap-start shrink-0 w-[86%] sm:w-[365px] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-pinkBrand flex flex-col justify-between gap-3">
             <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
               “A aula é engraçada, sem cobranças e feita de um jeitinho especial para cada aluno. Não se vê o tempo passar ao mesmo tempo em que se aprende muito a cada minuto. Todo avanço que eu tive, mesmo me sentindo insegura, foi muito comemorado e motivado. O mundo seria melhor com mais Maris ou Luises por aí!”
             </p>
@@ -459,7 +704,7 @@
           </article>
 
           <!-- Gustavo -->
-          <article class="snap-start shrink-0 w-[85%] sm:w-[360px] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-royalBrand flex flex-col justify-between gap-3">
+          <article class="snap-start shrink-0 w-[86%] sm:w-[365px] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-royalBrand flex flex-col justify-between gap-3">
             <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
               “Eu possuía facilidade para ouvir, porém uma trava gigantesca para falar em inglês e sentia muita vergonha de cometer erros. Ter aulas particulares foi a melhor opção: pude focar no meu próprio ritmo e pegar confiança sem sentir qualquer julgamento. Hoje me sinto muito mais seguro para oportunidades no exterior.”
             </p>
@@ -467,46 +712,56 @@
           </article>
 
           <!-- Giulia -->
-          <article class="snap-start shrink-0 w-[85%] sm:w-[360px] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-tealBrand flex flex-col justify-between gap-3">
+          <article class="snap-start shrink-0 w-[86%] sm:w-[365px] p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#222222] border-l-[6px] border-l-tealBrand flex flex-col justify-between gap-3">
             <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
               “Quando conheci a Mari e o método que ela e o Luís usam no A Couple Teachers, foi a solução perfeita: temática personalizada com os meus interesses, horários ajustados na minha agenda e material feito 100% pra mim. Já notei resultados ótimos em tempo recorde, e a Mari sempre me dá todo suporte no dia a dia.”
             </p>
             <div class="font-mono text-xs font-bold text-tealDark">— Giulia</div>
           </article>
 
-          <!-- Michel (equilibrado, com mais detalhes sem ficar gigante) -->
-          <article class="snap-start shrink-0 w-[85%] sm:w-[390px] p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] border-l-[6px] border-l-tealBrand flex flex-col justify-between gap-3">
+          <!-- Michel -->
+          <article class="snap-start shrink-0 w-[86%] sm:w-[390px] p-5 rounded-2xl bg-[#FAF8F5] border-2 border-[#222222] border-l-[6px] border-l-tealBrand flex flex-col justify-between gap-3">
             <p class="text-xs sm:text-sm text-ink font-semibold leading-relaxed">
               “Foram 4 anos tendo aulas em grupo em escolas tradicionais e eu sentia que não estava evoluindo. Foi então que decidi ter aulas particulares, e isso mudou tudo: sinto uma evolução muito maior em menos tempo, o tempo da aula é dedicado somente para mim, consigo revisar no meu ritmo e aprender de um jeito muito mais leve e divertido.”
             </p>
             <div class="font-mono text-xs font-bold text-tealDark">— Michel</div>
           </article>
         </div>
-      </div>
-    </section>
+
+        <div class="mt-4 pt-4 border-t-2 border-dashed border-slate-300 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm font-bold text-muted">Pronto para viver essa experiência também?</span>
+          <button type="button" onclick="navigateTo('planos')"
+            class="px-5 py-2.5 rounded-2xl bg-tealBrand hover:bg-tealDark text-white font-display font-bold text-xs sm:text-sm btn-pop cursor-pointer">
+            Simular meu Plano 2027 →
+          </button>
+        </div>
+      </section>
+    </div>
 
     <!-- =================================================================== -->
-    <!-- SEÇÃO 04: SIMULADOR INTERATIVO & TABELA RECOLHÍVEL                  -->
+    <!-- PÁGINA 4: PLANOS & INVESTIMENTO 2027                                -->
     <!-- =================================================================== -->
-    <section id="simulador" class="scroll-mt-20">
-      <div class="zine-card p-6 sm:p-8 pt-8">
+    <div id="view-planos" class="page-view hidden space-y-8">
+      <section class="zine-card p-6 sm:p-8 pt-8">
         <div class="washi-tape tape-teal"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
-            04. Investimento 2027 — Monte seu Plano
-          </h2>
+          <div>
+            <span class="font-mono text-xs font-bold text-tealDark uppercase">Monte do seu jeito</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+              Investimento 2027 — Simulador de Planos
+            </h2>
+          </div>
           <span class="font-mono text-xs font-bold bg-tealSoft text-tealDark border-2 border-[#222222] px-3 py-1 rounded-full">
-            Simulador Interativo
+            Semestral ou Anual
           </span>
         </div>
 
         <!-- SIMULADOR CLICÁVEL -->
         <div class="bg-[#F0FDFA] border-2 border-[#222222] rounded-2xl p-5 sm:p-6 mb-5">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <!-- Controles (7 colunas) -->
+            <!-- Controles -->
             <div class="lg:col-span-7 space-y-4">
-              <!-- Passo 1: Formato -->
               <div>
                 <span class="block font-mono text-xs font-bold uppercase text-tealDark mb-2">1. Escolha o formato da aula:</span>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="sim-format-group">
@@ -529,7 +784,6 @@
                 </div>
               </div>
 
-              <!-- Passo 2: Carga horária semanal -->
               <div>
                 <span class="block font-mono text-xs font-bold uppercase text-tealDark mb-2">2. Carga horária por semana:</span>
                 <div class="grid grid-cols-3 gap-2" id="sim-hours-group">
@@ -548,7 +802,6 @@
                 </div>
               </div>
 
-              <!-- Passo 3: Duração (Semestral ou Anual com desconto) -->
               <div>
                 <span class="block font-mono text-xs font-bold uppercase text-tealDark mb-2">3. Duração do plano:</span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="sim-term-group">
@@ -564,7 +817,7 @@
               </div>
             </div>
 
-            <!-- Card Resultado do Simulador (5 colunas) -->
+            <!-- Card Resultado -->
             <div class="lg:col-span-5 bg-white border-2 border-[#222222] rounded-2xl p-5 shadow-[0_5px_0_#222222] flex flex-col justify-between space-y-4">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-1">
@@ -750,25 +1003,25 @@
           </div>
         </div>
 
-        <!-- Detalhes de Pagamento & Benefícios Organizados em Grade + Botão Calendário 2027 -->
+        <!-- 4 Mini-Cards Organizados de Condições + Botão Calendário 2027 -->
         <div class="p-4 sm:p-5 rounded-2xl bg-yellowSoft border-2 border-dashed border-amber-500 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs text-ink font-semibold">
-            <div class="p-3 rounded-xl bg-white/90 border border-amber-300">
+            <div class="p-3 rounded-xl bg-white/95 border border-amber-300">
               <strong class="font-display text-ink block mb-0.5">💳 Pagamento &amp; Parcelas</strong>
               <span>Valores por aluno. Vencimento todo <strong>dia 10</strong> (PIX ou Boleto). Consulte opções à vista ou 3x–5x.</span>
             </div>
 
-            <div class="p-3 rounded-xl bg-white/90 border border-amber-300">
+            <div class="p-3 rounded-xl bg-white/95 border border-amber-300">
               <strong class="font-display text-pinkDark block mb-0.5">🍿 Bônus POP English</strong>
               <span>Todos os alunos ganham acesso gratuito para praticar com séries e filmes!</span>
             </div>
 
-            <div class="p-3 rounded-xl bg-white/90 border border-amber-300">
+            <div class="p-3 rounded-xl bg-white/95 border border-amber-300">
               <strong class="font-display text-fluiOlive block mb-0.5">🌿 Flui Homeworks</strong>
               <span>Incluso grátis no <strong>Plano Anual</strong> (opcional por R$ 10/mês nos semestrais).</span>
             </div>
 
-            <div class="p-3 rounded-xl bg-white/90 border border-amber-300">
+            <div class="p-3 rounded-xl bg-white/95 border border-amber-300">
               <strong class="font-display text-tealDark block mb-0.5">🗓️ Semestres 2027</strong>
               <span>1º Sem: <strong>11/01 a 18/06</strong><br>2º Sem: <strong>05/07 a 14/12</strong></span>
             </div>
@@ -782,27 +1035,66 @@
             </button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- =================================================================== -->
-    <!-- SEÇÃO 05: FAQ INTERATIVO (ACORDEÃO ABRE E FECHA)                    -->
+    <!-- PÁGINA 5: COMO FUNCIONA & FAQ                                       -->
     <!-- =================================================================== -->
-    <section id="faq" class="scroll-mt-20">
-      <div class="zine-card p-6 sm:p-8 pt-8">
+    <div id="view-faq" class="page-view hidden space-y-8">
+      <!-- Como Funciona na Prática (3 passos) -->
+      <section class="zine-card p-6 sm:p-8 pt-8">
+        <div class="washi-tape tape-teal"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
+            Como funciona na prática?
+          </h2>
+          <span class="font-mono text-xs font-bold bg-tealSoft text-tealDark border-2 border-[#222222] px-3 py-1 rounded-full">
+            Sem burocracia
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-[#F0FDFA] border-2 border-[#222222]">
+            <span class="font-mono text-xs font-bold bg-tealBrand text-white px-2.5 py-0.5 rounded-full">PASSO 01</span>
+            <h3 class="font-display text-lg font-bold text-ink mt-2 mb-1">Conversa Inicial Gratuita</h3>
+            <p class="text-muted font-semibold leading-relaxed">
+              Um bate-papo rápido pelo Meet ou WhatsApp para conhecer seus objetivos, rotina e nível atual sem compromisso.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-yellowSoft border-2 border-[#222222]">
+            <span class="font-mono text-xs font-bold bg-ink text-yellowBrand px-2.5 py-0.5 rounded-full">PASSO 02</span>
+            <h3 class="font-display text-lg font-bold text-ink mt-2 mb-1">Plano &amp; Horário Sob Medida</h3>
+            <p class="text-muted font-semibold leading-relaxed">
+              Definimos juntos a carga horária ideal (1h, 1,5h ou 2h/sem), o formato e reservamos o seu horário fixo na semana.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FDF2F8] border-2 border-[#222222]">
+            <span class="font-mono text-xs font-bold bg-pinkDark text-white px-2.5 py-0.5 rounded-full">PASSO 03</span>
+            <h3 class="font-display text-lg font-bold text-ink mt-2 mb-1">1ª Aula + Portal Liberado</h3>
+            <p class="text-muted font-semibold leading-relaxed">
+              Você recebe acesso ao seu Portal do Aluno, caderno digital e já sai praticando inglês desde o primeiro encontro!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Interativo -->
+      <section class="zine-card p-6 sm:p-8 pt-8">
         <div class="washi-tape tape-royal"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-dashed border-slate-300">
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
-            05. Dúvidas Frequentes (FAQ)
+            Dúvidas Frequentes (FAQ)
           </h2>
           <span class="font-mono text-xs font-bold bg-royalSoft text-royalBrand border-2 border-[#222222] px-3 py-1 rounded-full">
-            Clique para abrir
+            Clique na pergunta para abrir
           </span>
         </div>
 
         <div class="space-y-3" id="faq-accordion">
-          <!-- Item 1 -->
           <div class="rounded-2xl border-2 border-[#222222] bg-[#FAF8F5] overflow-hidden">
             <button type="button" onclick="toggleFaq(this)"
               class="w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer hover:bg-cream transition">
@@ -814,7 +1106,6 @@
             </div>
           </div>
 
-          <!-- Item 2 -->
           <div class="rounded-2xl border-2 border-[#222222] bg-[#FAF8F5] overflow-hidden">
             <button type="button" onclick="toggleFaq(this)"
               class="w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer hover:bg-cream transition">
@@ -826,7 +1117,6 @@
             </div>
           </div>
 
-          <!-- Item 3 -->
           <div class="rounded-2xl border-2 border-[#222222] bg-[#FAF8F5] overflow-hidden">
             <button type="button" onclick="toggleFaq(this)"
               class="w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer hover:bg-cream transition">
@@ -838,7 +1128,6 @@
             </div>
           </div>
 
-          <!-- Item 4 -->
           <div class="rounded-2xl border-2 border-[#222222] bg-[#FAF8F5] overflow-hidden">
             <button type="button" onclick="toggleFaq(this)"
               class="w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer hover:bg-cream transition">
@@ -850,7 +1139,6 @@
             </div>
           </div>
 
-          <!-- Item 5 -->
           <div class="rounded-2xl border-2 border-[#222222] bg-[#FAF8F5] overflow-hidden">
             <button type="button" onclick="toggleFaq(this)"
               class="w-full px-5 py-4 text-left font-display font-bold text-sm sm:text-base text-ink flex items-center justify-between gap-3 cursor-pointer hover:bg-cream transition">
@@ -862,26 +1150,26 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- =================================================================== -->
-    <!-- BANNER FINAL DE CONTATO CLICÁVEL                                    -->
+    <!-- BANNER FINAL DE CONTATO (PRESENTE NO RODAPÉ DE TODAS AS PÁGINAS)    -->
     <!-- =================================================================== -->
-    <section>
-      <div class="zine-card p-6 sm:p-9 bg-[#F0FDFA] text-center space-y-4">
+    <section class="mt-8">
+      <div class="zine-card p-6 sm:p-8 bg-[#F0FDFA] text-center space-y-3.5">
         <span class="font-mono text-xs font-bold bg-tealBrand text-white px-3 py-1 rounded-full">
-          VAMOS COMEÇAR? 💛
+          VAMOS CONVERSAR? 💛
         </span>
         <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">
           Agende agora sua conversa inicial gratuita!
         </h2>
-        <p class="text-sm sm:text-base text-muted font-semibold max-w-xl mx-auto">
-          Somos a <strong>Mari e o Luís</strong> — professores apaixonados por transformar o aprendizado de inglês em algo leve e real. Clique abaixo para falar com a gente ou conhecer nosso dia a dia no Instagram:
+        <p class="text-xs sm:text-sm text-muted font-semibold max-w-xl mx-auto">
+          Sem compromisso — a gente conversa sobre seus objetivos, tira suas dúvidas e monta o melhor caminho para você em 2027:
         </p>
 
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <a href="https://wa.me/5551999329595?text=Oi%20Mari!%20Vi%20a%20proposta%202027%20e%20quero%20agendar%20nossa%20conversa%20inicial!"
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a href="https://wa.me/5551999329595?text=Oi%20Mari!%20Vi%20o%20site%20da%20a%20couple%20teachers%20e%20quero%20agendar%20nossa%20conversa%20inicial!"
              target="_blank" rel="noopener noreferrer"
              class="px-5 py-3 rounded-2xl bg-tealBrand hover:bg-tealDark text-white font-display font-bold text-sm btn-pop flex items-center gap-2">
             <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -911,12 +1199,12 @@
 
   </main>
 
-  <footer class="max-w-5xl mx-auto px-4 pt-8 text-center font-mono text-xs font-bold text-muted">
+  <footer class="max-w-5xl mx-auto px-4 pt-7 text-center font-mono text-xs font-bold text-muted">
     a couple teachers ✦ • @acoupleteachers • Let’s speak English! 💛
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL DE PRÉVIA INTERATIVA (PORTAL / CADERNO / PLANNER / FLUI / QUIZ) -->
+  <!-- MODAL DE PRÉVIA INTERATIVA (PORTAL / POP ENGLISH / CADERNO / FLUI...) -->
   <!-- ===================================================================== -->
   <div id="demo-modal" class="fixed inset-0 bg-ink/55 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target.id==='demo-modal') closeDemoModal()">
     <div class="zine-card max-w-xl w-full bg-[#FFFDF9] p-5 sm:p-6 pt-8 max-h-[90vh] overflow-y-auto">
@@ -951,7 +1239,6 @@
         </button>
       </div>
 
-      <!-- Legenda -->
       <div class="flex flex-wrap items-center gap-3 text-xs font-bold mb-4 bg-cream p-3 rounded-xl border border-[#222222]/30">
         <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-white border border-[#222222] inline-block"></span>Dia letivo</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-royalBrand inline-block"></span>Início / Encerramento</span>
@@ -964,9 +1251,77 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT COMPLETO (SIMULADOR, CARROSSEL, FLUI INTERATIVO E MODAIS)  -->
+  <!-- JAVASCRIPT DE NAVEGAÇÃO MULTI-PÁGINAS, OBJETIVOS, SIMULADOR & MODAIS  -->
   <!-- ===================================================================== -->
   <script>
+    // =========================================================================
+    // NAVEGAÇÃO ENTRE PÁGINAS (VIEWS) + ESCOLHA DE OBJETIVO
+    // =========================================================================
+    const validPages = ['inicio', 'modalidades', 'alunos', 'planos', 'faq'];
+
+    function navigateTo(pageId, pushHash = true) {
+      if (!validPages.includes(pageId)) pageId = 'inicio';
+
+      validPages.forEach(p => {
+        const view = document.getElementById(`view-${p}`);
+        if (view) {
+          if (p === pageId) {
+            view.classList.remove('hidden');
+          } else {
+            view.classList.add('hidden');
+          }
+        }
+      });
+
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const isActive = btn.dataset.nav === pageId;
+        const isMobile = btn.classList.contains('shrink-0');
+        if (isActive) {
+          btn.className = isMobile
+            ? 'nav-pill shrink-0 px-3 py-1 rounded-lg text-xs font-extrabold border-2 border-[#222222] bg-yellowBrand text-ink cursor-pointer'
+            : 'nav-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 border-[#222222] bg-yellowBrand text-ink cursor-pointer transition';
+        } else {
+          btn.className = isMobile
+            ? 'nav-pill shrink-0 px-3 py-1 rounded-lg text-xs font-extrabold border-2 border-transparent bg-white text-muted cursor-pointer'
+            : 'nav-pill px-3.5 py-1.5 rounded-xl text-xs font-extrabold border-2 border-transparent text-muted hover:text-ink hover:bg-cream cursor-pointer transition';
+        }
+      });
+
+      if (pushHash) {
+        history.replaceState(null, '', `#${pageId}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function chooseGoal(cardKey, goalLabel) {
+      navigateTo('modalidades');
+
+      const banner = document.getElementById('selected-goal-banner');
+      const goalText = document.getElementById('selected-goal-text');
+      const goalWa = document.getElementById('selected-goal-wa');
+
+      if (banner && goalText && goalWa) {
+        banner.classList.remove('hidden');
+        goalText.textContent = goalLabel;
+        const msg = `Oi Mari! Vi o site da a couple teachers e meu objetivo é: "${goalLabel}". Podemos agendar nossa conversa inicial gratuita?`;
+        goalWa.href = `https://wa.me/5551999329595?text=${encodeURIComponent(msg)}`;
+      }
+
+      document.querySelectorAll('.goal-card').forEach(c => {
+        c.classList.remove('bg-tealSoft/60', 'ring-4', 'ring-yellowBrand');
+        c.classList.add('bg-[#FAF8F5]');
+      });
+
+      const targetCard = document.getElementById(`goal-card-${cardKey}`);
+      if (targetCard) {
+        targetCard.classList.remove('bg-[#FAF8F5]');
+        targetCard.classList.add('bg-tealSoft/60', 'ring-4', 'ring-yellowBrand');
+      }
+    }
+
+    // =========================================================================
+    // SIMULADOR DE PLANOS 2027
+    // =========================================================================
     const pricingData = {
       individual: {
         label: 'Individual',
@@ -1059,6 +1414,8 @@
       const savingsEl = document.getElementById('sim-res-savings');
       const waLink = document.getElementById('sim-whatsapp-link');
 
+      if (!badgeEl) return;
+
       titleEl.textContent = `${fmtObj.label} • ${hrsObj.label}`;
 
       let priceStr = '';
@@ -1081,7 +1438,7 @@
         savingsEl.className = 'text-xs font-bold text-muted mt-0.5';
       }
 
-      const msg = `Oi Mari! Vi a proposta 2027 e tenho interesse no plano ${fmtObj.label} • ${hrsObj.label} • ${simState.term === 'anual' ? 'Anual' : 'Semestral'} (${priceStr}). Podemos agendar nossa conversa inicial?`;
+      const msg = `Oi Mari! Vi o site 2027 e tenho interesse no plano ${fmtObj.label} • ${hrsObj.label} • ${simState.term === 'anual' ? 'Anual' : 'Semestral'} (${priceStr}). Podemos agendar nossa conversa inicial?`;
       waLink.href = `https://wa.me/5551999329595?text=${encodeURIComponent(msg)}`;
     }
 
@@ -1109,9 +1466,6 @@
       setTimeout(() => toast.remove(), 3000);
     }
 
-    // =========================================================================
-    // CONTROLES DO CARROSSEL DE DEPOIMENTOS & TABELA RECOLHÍVEL
-    // =========================================================================
     function scrollTestimonials(dir) {
       const track = document.getElementById('testimonials-track');
       if (!track) return;
@@ -1130,7 +1484,7 @@
     }
 
     // =========================================================================
-    // SIMULAÇÃO INTERATIVA DO FLUI HOMEWORKS (BASEADA NOS PRINTS REAIS!)
+    // SIMULAÇÃO INTERATIVA DO FLUI HOMEWORKS
     // =========================================================================
     let fluiStep = 0;
     let fluiAudioRate = 1.0;
@@ -1155,11 +1509,8 @@
 
     function renderFluiSimulator() {
       const body = document.getElementById('demo-modal-body');
-      const totalSteps = 4;
-      const pct = Math.round(((fluiStep + 1) / totalSteps) * 100);
 
       if (fluiStep === 0) {
-        // Tela 1: Revisão / Aquecimento ("to buy")
         body.innerHTML = `
           <div class="max-w-sm mx-auto rounded-[28px] border-2 border-[#222222] bg-white p-5 shadow-md space-y-4">
             <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden relative flex items-center justify-center">
@@ -1211,7 +1562,6 @@
           </div>
         `;
       } else if (fluiStep === 1) {
-        // Tela 2: Complete a frase
         body.innerHTML = `
           <div class="max-w-sm mx-auto rounded-[28px] border-2 border-[#222222] bg-white p-5 shadow-md space-y-5">
             <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden relative flex items-center justify-center">
@@ -1247,7 +1597,6 @@
           </div>
         `;
       } else if (fluiStep === 2) {
-        // Tela 3: Forme uma frase clicando nas palavras
         const bank = ['a', 'wearing', 'blue', 'shirt', 'am', 'I'];
         body.innerHTML = `
           <div class="max-w-sm mx-auto rounded-[28px] border-2 border-[#222222] bg-white p-5 shadow-md space-y-4">
@@ -1292,7 +1641,6 @@
           </div>
         `;
       } else {
-        // Tela 4: Conecte os pares + Resumo final
         const pairs = [
           { left: 'to sell', right: 'to give for money' },
           { left: 'to wear', right: 'to have clothes on' },
@@ -1756,7 +2104,13 @@
       modal.classList.remove('flex');
     }
 
-    window.addEventListener('DOMContentLoaded', updateSimulator);
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSimulator();
+      const initialHash = window.location.hash.replace('#', '');
+      if (validPages.includes(initialHash)) {
+        navigateTo(initialHash, false);
+      }
+    });
   </script>
 </body>
 </html>
